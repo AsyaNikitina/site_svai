@@ -64,7 +64,7 @@ class SiteTests(unittest.TestCase):
                 self.assertEqual(len(page.ids), len(set(page.ids)))
                 self.assertIn("main-menu", page.ids)
                 self.assertIn("main-content", page.ids)
-                self.assertIn("Демонстрационная версия", page.source)
+                self.assertIn("Демонстрационные материалы для согласования", page.source)
                 self.assertIn("assets/site.css", page.assets)
                 self.assertIn("assets/site.js", page.assets)
                 self.assertIn('aria-controls="main-menu"', page.source)

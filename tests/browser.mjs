@@ -251,6 +251,23 @@ try {
         quantity: document.querySelector("#request-quantity").value,
         result: document.querySelector("#request-result").textContent };
     })()`);
+    const multipleRequest = await evaluate(`(() => {
+      document.querySelector('#add-product').click();
+      const entries = document.querySelectorAll('.product-line');
+      entries[1].querySelector('.request-product').value = 's60-30';
+      entries[1].querySelector('.request-quantity').value = '3';
+      document.querySelector('[name=services][value=delivery]').checked = true;
+      document.querySelector('[name=services][value=unloading]').checked = true;
+      const type = document.querySelector('[name=customerType][value=business]'); type.checked = true; type.dispatchEvent(new Event('change'));
+      document.querySelector('#request-preview').requestSubmit();
+      return { count:entries.length, text:document.querySelector('#request-result').textContent,
+        label:document.querySelector('#customer-label').textContent, file:!!document.querySelector('#request-file') };
+    })()`);
+    assert.equal(multipleRequest.count, 2);
+    assert(multipleRequest.text.includes('С60.30, 3 шт.'));
+    assert(multipleRequest.text.includes('Доставка') && multipleRequest.text.includes('Разгрузка'));
+    assert.equal(multipleRequest.label, 'Наименование юридического лица');
+    assert(multipleRequest.file);
     assert.equal(requestData.product, "s90-35");
     assert.equal(requestData.quantity, "2");
     assert(requestData.result.includes("С90.35, 2 шт."));
@@ -290,12 +307,12 @@ try {
     assert.equal(await evaluate('document.querySelector("#calc-result").textContent'), "12");
     const calculationLink = await evaluate('document.querySelector("#calc-request").href');
     await click('#calc-request', calculationLink);
-    assert.equal(await evaluate('document.querySelector("#request-service").value'), "installation");
+    assert(await evaluate(`document.querySelector('[name=services][value=installation]').checked`));
     assert.equal(await evaluate('document.querySelector("#request-quantity").value'), "12");
     assert((await evaluate('document.querySelector("#request-comment").value')).includes("Условное количество: 12 шт."));
     await openPage("services.html");
     await click('a[href="contacts.html?service=dismantling#request"]', "contacts.html?service=dismantling#request");
-    assert.equal(await evaluate('document.querySelector("#request-service").value'), "dismantling");
+    assert(await evaluate(`document.querySelector('[name=services][value=dismantling]').checked`));
     console.log(`${width}×${height}: проверены ${pages.length} страниц, меню, категории каталога, поиск, фильтры, расчёт количества свай и запрос услуг.`);
   }
 } finally {

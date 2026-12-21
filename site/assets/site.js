@@ -158,46 +158,6 @@ if (quantityPanel) {
   updateQuantity();
 }
 
-const requestPreview = document.querySelector("#request-preview");
-if (requestPreview) {
-  const product = document.querySelector("#request-product");
-  const quantity = document.querySelector("#request-quantity");
-  const service = document.querySelector("#request-service");
-  const comment = document.querySelector("#request-comment");
-  const result = document.querySelector("#request-result");
-  const params = new URLSearchParams(location.search);
-  const requestedProduct = params.get("product");
-  const requestedQuantity = Number(params.get("quantity"));
-  const requestedService = params.get("service");
-  const calculation = params.get("calculation");
-
-  if (Array.from(product.options).some(option => option.value === requestedProduct)) product.value = requestedProduct;
-  if (Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0) quantity.value = String(requestedQuantity);
-  if (service && Array.from(service.options).some(option => option.value === requestedService)) service.value = requestedService;
-  if (comment && calculation) comment.value = calculation;
-
-  requestPreview.addEventListener("submit", event => {
-    event.preventDefault();
-    if (!Number.isSafeInteger(quantity.valueAsNumber)) {
-      quantity.setCustomValidity("Введите целое количество изделий.");
-    }
-    if (!requestPreview.reportValidity()) return;
-    const productVariant = params.get("variant");
-    const mark = product.value ? product.selectedOptions[0].textContent + (productVariant === "tu" ? " (ТУ)" : productVariant === "gost" ? " (ГОСТ)" : "") : "индивидуальная партия";
-    const delivery = requestPreview.elements.delivery.value;
-    const serviceText = service.value ? ` Услуга — ${service.selectedOptions[0].textContent.toLowerCase()}.` : "";
-    const estimatedQuantity = calculation && Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0;
-    const orderText = product.value || !service.value || estimatedQuantity ? `${mark}, ${quantity.valueAsNumber} шт. Способ получения — ${delivery.toLowerCase()}.` : "Запрос на услугу.";
-    result.textContent = `Предпросмотр заявки: ${orderText}${serviceText} Это демонстрация, заявка не отправлена.`;
-    result.hidden = false;
-    result.scrollIntoView({ block: "nearest" });
-  });
-  requestPreview.addEventListener("input", () => {
-    quantity.setCustomValidity("");
-    result.hidden = true;
-  });
-}
-
 // Выпадающие карточки разделов: наведение мыши, нажатие и клавиатура.
 const categoryShowcase = document.querySelector("[data-category-showcase]");
 if (categoryShowcase) {
