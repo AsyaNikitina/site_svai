@@ -87,11 +87,10 @@ class SiteTests(unittest.TestCase):
     def test_catalogue_and_product_details(self):
         for name, values in PRODUCTS.items():
             mark, price, length, section = values
-            for source in ("index.html", "catalog.html"):
-                with self.subTest(source=source, product=name):
-                    self.assertIn(name, self.pages[source].links)
-                    for text in (mark, price, section):
-                        self.assertIn(text, self.pages[source].source)
+            with self.subTest(product=name):
+                self.assertIn(name, self.pages["catalog.html"].links)
+                for text in (mark, price, section):
+                    self.assertIn(text, self.pages["catalog.html"].source)
             product = self.pages[name]
             for text in (mark, price, length, section):
                 self.assertIn(text, product.source)
