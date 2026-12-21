@@ -6,7 +6,8 @@ const menu = document.querySelector("#main-menu");
 function setMenuOpen(open) {
   menu.classList.toggle("is-open", open);
   menuButton.setAttribute("aria-expanded", String(open));
-  menuButton.querySelector(".menu-toggle__label").textContent = open ? "Закрыть" : "Меню";
+  menuButton.querySelector(".menu-toggle__label").textContent = "Меню";
+  menuButton.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
 }
 
 if (menuButton && menu) {
@@ -17,6 +18,16 @@ if (menuButton && menu) {
   menu.addEventListener("click", (event) => {
     if (event.target.closest("a")) setMenuOpen(false);
   });
+
+  document.addEventListener("pointerdown", event => {
+    if (menuButton.getAttribute("aria-expanded") === "true" && !menu.contains(event.target) && !menuButton.contains(event.target)) setMenuOpen(false);
+  });
+  document.addEventListener("focusin", event => {
+    if (menuButton.getAttribute("aria-expanded") === "true" && !menu.contains(event.target) && !menuButton.contains(event.target)) setMenuOpen(false);
+  });
+  window.addEventListener("scroll", () => {
+    if (menuButton.getAttribute("aria-expanded") === "true") setMenuOpen(false);
+  }, { passive: true });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {

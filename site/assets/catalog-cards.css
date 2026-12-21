@@ -86,3 +86,22 @@
 .catalog-select__option[aria-selected="true"] { background:#e6efe9; color:var(--green); }
 .catalog-select__option:hover, .catalog-select__option:focus { background:var(--green); color:var(--white); outline:none; }
 .catalogue-dropdown__product-title { font-size:16.2px; }
+
+/* В узком экране таблица читается целиком без горизонтальной прокрутки. */
+@media(max-width:700px) {
+  .catalog-table { min-width:0; display:block; }
+  .catalog-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; }
+  .catalog-table tbody { display:block; }
+  .catalog-table tbody tr { display:grid; grid-template-columns:85px minmax(0,1fr); gap:4px 12px; padding:12px; border-bottom:1px solid var(--line); }
+  .catalog-table tbody tr[hidden] { display:none; }
+  .catalog-table td { display:block; width:auto !important; min-width:0; padding:2px 0; border:0; overflow-wrap:anywhere; }
+  .catalog-table td:first-child { grid-column:1; grid-row:1 / 4; }
+  .catalog-table td:first-child img { width:85px; }
+  .catalog-table td:nth-child(2), .catalog-table td:nth-child(3), .catalog-table td:nth-child(4) { grid-column:2; }
+  .catalog-table td:nth-child(3)::before { content:"Размеры: "; color:var(--muted); }
+  .catalog-table td:nth-child(4)::before { content:"Масса: "; color:var(--muted); }
+  .catalog-table td:nth-child(n+5) { grid-column:1 / -1; }
+  .catalog-table td:last-child { display:flex; flex-wrap:wrap; align-items:center; gap:8px 18px; }
+  .catalog-table .catalog-request { margin:0; }
+  .catalog-select__list { right:0; left:auto; }
+}

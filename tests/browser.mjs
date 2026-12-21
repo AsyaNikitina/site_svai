@@ -134,7 +134,7 @@ try {
   const pages = readdirSync(site).filter(name => name.endsWith(".html")).sort();
   if (screenshotDir) mkdirSync(screenshotDir, { recursive: true });
 
-  for (const [width, height] of [[1440, 1000], [1024, 768], [768, 1024], [390, 844], [320, 720]]) {
+  for (const [width, height] of [[1440, 1000], [1024, 768], [768, 1024], [430, 932], [390, 844], [375, 812], [360, 800], [320, 720]]) {
     await send("Emulation.setDeviceMetricsOverride", {
       width, height, deviceScaleFactor: 1, mobile: width <= 1020,
     }, session);
@@ -144,7 +144,15 @@ try {
       if (width === 1440 || width === 390) await screenshot(`${width}-${name.replace(".html", ".png")}`);
     }
 
+    if (width <= 1020) {
+      const headerCheck=await evaluate(`(() => {
+        const items=[...document.querySelectorAll('.header__inner > .brand, .header-messengers, .header-contacts, .header__button, .menu-toggle')];
+        return items.every(el=>{ const r=el.getBoundingClientRect(); return r.left>=-0.5 && r.right<=document.documentElement.clientWidth+0.5; });
+      })()`);
+      assert(headerCheck, 'Элементы мобильной шапки выходят за экран');
+    }
     await openPage("index.html");
+    assert(await evaluate('getComputedStyle(document.querySelector(".delivery-teaser")).backgroundColor === getComputedStyle(document.querySelector(".split__copy")).backgroundColor'), "Цвет блока доставки отличается от блока услуг");
     const dropdown = await evaluate(`(() => {
       const trigger = document.querySelector('[data-category-trigger][href="catalog.html?category=beds"]');
       trigger.click();
@@ -256,6 +264,30 @@ try {
       return {mass:mass && mass.nextElementSibling.textContent.trim(),tableColor,buttonColor,style:getComputedStyle(card).display};
     })()`);
     assert.deepEqual(views,{mass:"1 350 кг",tableColor:"rgb(59, 98, 80)",buttonColor:"rgb(59, 98, 80)",style:"flex"});
+    if (width <= 700) {
+      const tableFits=await evaluate(`(() => {
+        document.querySelector('[data-view-choice="table"]').click();
+        const wrap=document.querySelector('.catalog-table-wrap');
+        const row=[...wrap.querySelectorAll('tbody tr')].find(el=>!el.hidden);
+        const wr=wrap.getBoundingClientRect();
+        const fits=wrap.scrollWidth<=wrap.clientWidth+1 && [...row.children].every(el=> {
+          const r=el.getBoundingClientRect(); return r.left>=wr.left-1 && r.right<=wr.right+1;
+        });
+        document.querySelector('[data-view-choice="cards"]').click();
+        return fits;
+      })()`);
+      assert(tableFits,'Таблица не помещается в мобильный экран');
+      if (width === 390) {
+        await evaluate(`(() => {
+          document.querySelector('[data-view-choice="table"]').click();
+          document.querySelector('.catalog-table-wrap').scrollIntoView({block:'start'});
+        })()`);
+        await screenshot('390-table-mobile.png');
+        await evaluate('document.querySelector(\'[data-view-choice="cards"]\').click()');
+      }
+
+    }
+
     const tableVariant = await evaluate(`(() => {
       const row=document.querySelector('.catalog-table [data-catalog-product="s60-30"]');
       row.querySelector('[data-variant="tu"]').click();
@@ -298,6 +330,20 @@ try {
           getComputedStyle(document.querySelector("#main-menu")).display !== "none";
       })()`);
       assert(opened, "Мобильное меню не открылось");
+      const popup=await evaluate(`(() => {
+        const nav=document.querySelector('#main-menu'); const r=nav.getBoundingClientRect(); const style=getComputedStyle(nav);
+        return {left:r.left,right:r.right,width:r.width,position:style.position,color:style.backgroundColor,header:document.querySelector('header').getBoundingClientRect().height};
+      })()`);
+      assert(popup.left>=0 && popup.right<=width && popup.width < width-10, 'Меню выходит за экран или занимает всю ширину');
+      assert.equal(popup.position, 'absolute');
+      assert(popup.color.startsWith('rgba('), 'Меню не полупрозрачное');
+      const dismissed=await evaluate(`(() => {
+        document.querySelector('main').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true}));
+        return document.querySelector('.menu-toggle').getAttribute('aria-expanded')==='false';
+      })()`);
+      assert(dismissed, 'Меню не закрывается при нажатии вне него');
+      await evaluate('document.querySelector(".menu-toggle").click()');
+
       if (width === 390) await screenshot("390-menu.png");
       const closed = await evaluate(`(() => {
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));

@@ -95,3 +95,40 @@
 }
 
 :target { scroll-margin-top: 210px; }
+
+/* Компактная шапка и выпадающая навигация на небольших экранах. */
+@media (max-width:1020px) {
+  .header .header__inner {
+    position:relative;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"logo mess toggle" "info info call";
+    gap:5px;
+    padding:8px 0;
+  }
+  .header__inner > .brand { min-width:0; margin-left:10px; gap:6px; font-size:clamp(16px,4.5vw,21px); }
+  .header .brand__mark { width:30px; height:30px; flex:none; }
+  .header .brand__mark::before { left:7px; bottom:5px; height:21px; width:7px; }
+  .header .brand__mark::after { right:7px; bottom:5px; height:16px; width:7px; }
+  .header-messengers { gap:4px; }
+  .header-messengers button { width:30px; height:30px; font-size:9px; }
+  .header-messengers button:last-child { font-size:16px; }
+  .header .menu-toggle { margin-right:10px; gap:6px; padding:7px 8px; font-size:12px; }
+  .menu-toggle__icon { width:16px; }
+  .header-contacts { min-width:0; margin-left:10px; font-size:10px; gap:1px 7px; overflow-wrap:anywhere; }
+  .header__button { min-width:0; margin-right:10px; }
+  .header__button .button { min-height:34px; padding:6px 7px; font-size:11px; }
+  .header .nav, .home-page .nav {
+    position:absolute;
+    top:100%; right:8px; left:auto;
+    width:max-content; min-width:190px; max-width:calc(100vw - 16px);
+    max-height:calc(100vh - 120px); overflow-y:auto;
+    display:grid; grid-template-columns:minmax(0,1fr);
+    margin:0; padding:6px;
+    background:rgba(59,98,80,.95);
+    box-shadow:0 8px 22px #1c2c2250;
+    z-index:11;
+  }
+  .header .nav a { white-space:normal; padding:9px 12px; font-size:14px; }
+  .header .nav a::after { left:12px; right:auto; bottom:4px; width:30px; }
+  .js .header .nav:not(.is-open) { display:none; }
+}

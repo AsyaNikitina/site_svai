@@ -247,7 +247,7 @@ main { min-height: 45vh; }
 .location-panel { background: var(--green); color: var(--white); padding: clamp(26px, 4vw, 48px); }
 .location-panel p { margin-top: 17px; color: #edf1ed; }
 .location-panel .link-arrow { margin-top: 24px; }
-.delivery-teaser { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.delivery-teaser { background: #45494c; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
 .delivery-teaser .button { flex-shrink: 0; }
 .service-card { display: flex; flex-direction: column; align-items: flex-start; }
 .service-card .service-price { margin-top: auto; padding-top: 19px; color: var(--muted); font-size: 14px; }
