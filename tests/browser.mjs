@@ -179,6 +179,17 @@ try {
     await click('[data-product-request]', 'contacts.html?product=bed-3000-700&quantity=1#request');
     assert.equal(await evaluate('document.querySelector("#request-product").value'), 'bed-3000-700');
     await openPage("catalog.html?category=piles");
+    const views = await evaluate(`(() => {
+      const card=document.querySelector('[data-catalog-view="cards"] [data-catalog-product="s60-30"]');
+      const mass=[...card.querySelectorAll("dt")].find(x=>x.textContent.trim()==="Масса");
+      document.querySelector('[data-view-choice="table"]').click();
+      const tableColor=getComputedStyle(document.querySelector(".catalog-table th")).backgroundColor;
+      const buttonColor=getComputedStyle(document.querySelector('[data-view-choice="table"]')).backgroundColor;
+      document.querySelector('[data-view-choice="cards"]').click();
+      return {mass:mass && mass.nextElementSibling.textContent.trim(),tableColor,buttonColor,style:getComputedStyle(card).display};
+    })()`);
+    assert.deepEqual(views,{mass:"1 350 кг",tableColor:"rgb(59, 98, 80)",buttonColor:"rgb(59, 98, 80)",style:"flex"});
+
     const variantPrice = await evaluate(`(() => {
       const card=document.querySelector('[data-catalog-view="cards"] [data-catalog-product="s60-30"]');
       card.querySelectorAll('.preview-choice button')[1].click();

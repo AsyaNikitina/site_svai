@@ -40,3 +40,15 @@ document.querySelectorAll('.catalog-cards .product-card').forEach(card => {
   });
   priceBox.append(choice,price,action); card.querySelector('.product-card__body').append(priceBox);
 });
+
+
+// Добавляем в крупные карточки массу из соответствующей строки таблицы.
+document.querySelectorAll('.catalog-cards .product-card').forEach(card=>{
+  const specs=card.querySelector('.product-card__specs');
+  if ([...specs.querySelectorAll('dt')].some(el=>el.textContent.trim()==='Масса')) return;
+  const row=[...document.querySelectorAll('.catalog-table [data-catalog-product]')].find(item=>item.dataset.catalogProduct===card.dataset.catalogProduct);
+  if (!row) return;
+  const item=document.createElement('div'), title=document.createElement('dt'), value=document.createElement('dd');
+  title.textContent='Масса'; value.textContent=row.children[3].textContent.trim();
+  item.append(title,value); specs.append(item);
+});
