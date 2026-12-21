@@ -203,6 +203,49 @@ try {
     assert.equal(contactMatches.headerPhone,contactMatches.contactPhone);
 
     await openPage("catalog.html?category=piles");
+
+    if (width <= 700) await evaluate('document.querySelector(".catalog-filter-toggle").click()');
+    const greenFilter = await evaluate(`(() => {
+      const source=document.querySelector('#catalog-stock');
+      const control=source.nextElementSibling;
+      const trigger=control.querySelector('.catalog-select__trigger');
+      trigger.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowDown',bubbles:true}));
+      const choices=control.querySelectorAll('[role=option]');
+      const opened=trigger.getAttribute('aria-expanded') === 'true';
+      choices[1].focus();
+      const highlight=getComputedStyle(choices[1]).backgroundColor;
+      choices[1].click();
+      return {opened,highlight,value:source.value,count:document.querySelector('#catalog-count').textContent,
+        selected:choices[1].getAttribute('aria-selected'), closed:trigger.getAttribute('aria-expanded')};
+    })()`);
+    assert.deepEqual(greenFilter,{opened:true,highlight:'rgb(59, 98, 80)',value:'available',count:'Найдено: 3',selected:'true',closed:'false'});
+    await evaluate('document.querySelector("#catalog-reset").click()');
+    assert.equal(await evaluate('document.querySelector("#catalog-stock").nextElementSibling.querySelector(".catalog-select__trigger").textContent'),"Все");
+    if (width === 1440 || width === 390) {
+      await evaluate(`(() => {
+        const wrapper=document.querySelector('#catalog-stock').nextElementSibling;
+        wrapper.querySelector('.catalog-select__trigger').scrollIntoView({block:'center'});
+        wrapper.querySelector('.catalog-select__trigger').click();
+        wrapper.querySelectorAll('[role=option]')[1].focus();
+      })()`);
+      await screenshot(String(width) + '-green-filter.png');
+      const escaped=await evaluate(`(() => {
+        const wrapper=document.querySelector('#catalog-stock').nextElementSibling;
+        document.activeElement.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));
+        return wrapper.querySelector('.catalog-select__trigger').getAttribute('aria-expanded') === 'false' &&
+          document.activeElement === wrapper.querySelector('.catalog-select__trigger');
+      })()`);
+      assert(escaped,'Escape не закрыл список или не вернул фокус');
+    }
+
+    const textStyles=await evaluate(`(() => ({
+      mark:getComputedStyle(document.querySelector('.catalog-mark')).fontSize,
+      price:getComputedStyle(document.querySelector('.catalog-price')).fontSize,
+      link:getComputedStyle(document.querySelector('.catalog-request')).color,
+      details:getComputedStyle(document.querySelector('.catalog-more')).color
+    }))()`);
+    assert.deepEqual(textStyles,{mark:'18px',price:'14px',link:'rgb(37, 40, 43)',details:'rgb(59, 98, 80)'});
+
     const views = await evaluate(`(() => {
       const card=document.querySelector('[data-catalog-view="cards"] [data-catalog-product="s60-30"]');
       const mass=[...card.querySelectorAll("dt")].find(x=>x.textContent.trim()==="Масса");

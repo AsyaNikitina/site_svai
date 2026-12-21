@@ -32,10 +32,13 @@
 .detail__image img { filter:grayscale(100%); }
 .document-card { border-top:4px solid var(--green); }
 .card-icon { width:30px; height:30px; display:block; margin-bottom:14px; color:var(--green); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-.product-request-link, .catalog-more { color:var(--green); font-weight:700; }
+.product-request-link { color:var(--graphite); font-weight:700; }
+.catalog-more { color:var(--green); font-weight:700; }
 .footer .brand { background:var(--white); padding:8px; color:var(--graphite); }
 .footer .brand__name span { color:var(--green); }
 .detail-variant { margin-bottom:8px; }
 .detail-variant { display:flex; gap:14px; }
 .detail-variant button { background:none; border:0; border-bottom:2px solid #bbb; padding:2px 0 3px; color:#777; font-size:14px; cursor:pointer; }
 .detail-variant button[aria-pressed="true"] { border-color:var(--green); color:var(--green); font-weight:800; }
+
+.catalogue-dropdown__product-title { font-size:16.2px; }

@@ -59,7 +59,7 @@
 @media(max-width:560px) { .catalog-content .catalog-cards { grid-template-columns:minmax(0,1fr); } }
 
 /* Активные фильтры и компактный каталог на телефоне. */
-.catalog-cards .product-card__title { font-size:19.2px; }
+.catalog-cards .product-card__title { font-size:17.28px; }
 .catalog-cards .product-card__link { background:transparent; color:var(--green); padding:8px 0; border-top:1px solid var(--line); }
 .catalog-filters :is(input, select):focus { outline:2px solid var(--green); outline-offset:1px; border-color:var(--green); }
 .catalog-filters :is(input, select).is-active { border-color:var(--green); background:#e6efe9; }
@@ -74,3 +74,15 @@
   .catalog-sidebar { padding:10px; }
   .catalog-content .catalog-tools { padding:10px; }
 }
+
+/* Списки фильтров с зелёным выбором вместо системной подсветки. */
+.catalog-select { position:relative; min-width:0; }
+.catalog-select__trigger { display:flex; align-items:center; justify-content:space-between; gap:5px; width:100%; min-height:36px; padding:6px 8px; background:var(--paper); color:var(--graphite); border:1px solid #c9c8c3; text-align:left; font-size:13px; }
+.catalog-select__trigger::after { content:"⌄"; flex:none; color:var(--graphite); }
+.catalog-select__trigger.is-active { border-color:var(--green); background:#e6efe9; }
+.catalog-select__list { position:absolute; z-index:9; top:calc(100% + 3px); left:0; min-width:100%; width:max-content; max-width:min(300px,80vw); max-height:280px; overflow:auto; background:var(--white); border:1px solid var(--green); box-shadow:0 8px 20px #25282b25; padding:4px; }
+.catalog-select__list[hidden] { display:none; }
+.catalog-select__option { display:block; width:100%; padding:8px 10px; border:0; background:var(--white); color:var(--graphite); text-align:left; font-size:14px; font-weight:600; }
+.catalog-select__option[aria-selected="true"] { background:#e6efe9; color:var(--green); }
+.catalog-select__option:hover, .catalog-select__option:focus { background:var(--green); color:var(--white); outline:none; }
+.catalogue-dropdown__product-title { font-size:16.2px; }
