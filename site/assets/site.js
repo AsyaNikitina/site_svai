@@ -51,8 +51,7 @@ if (catalogTools) {
   const categoryLinks = Array.from(document.querySelectorAll("[data-category-choice]"));
   const categoryQuery = new URLSearchParams(location.search).get("category");
   const category = categoryLinks.some(link => link.dataset.categoryChoice === categoryQuery) ? categoryQuery : "all";
-  const mobileCatalog = window.matchMedia("(max-width: 700px)");
-  let selectedView = mobileCatalog.matches ? "cards" : "table";
+  let selectedView = "cards";
 
   function matches(product) {
     const data = product.dataset;

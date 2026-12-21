@@ -170,6 +170,11 @@ try {
     }
     await openPage('catalog.html?category=beds');
     assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), 'Найдено: 2');
+    assert(await evaluate(`!document.querySelector('[data-catalog-view="cards"]').hidden`));
+    if (width > 700) {
+      assert(await evaluate('document.querySelector(".catalog-sidebar").getBoundingClientRect().right < document.querySelector(".catalog-content").getBoundingClientRect().left'));
+    }
+
     await click('.catalog-table a.catalog-mark[href="product-bed-3000-700.html"]', 'product-bed-3000-700.html');
     await click('[data-product-request]', 'contacts.html?product=bed-3000-700&quantity=1#request');
     assert.equal(await evaluate('document.querySelector("#request-product").value'), 'bed-3000-700');
