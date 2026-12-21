@@ -1,0 +1,28 @@
+# Секреты и локальные настройки
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Локальные среды, зависимости и кэш
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+node_modules/
+
+# Базы данных, документы и данные среды
+*.sqlite3
+*.sqlite3-journal
+/media/
+/backups/
+/logs/
+/test-results/
+/playwright-report/
+
+# Настройки операционной системы
+.DS_Store
