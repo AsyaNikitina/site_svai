@@ -178,6 +178,18 @@ try {
     await click('.catalog-table a.catalog-mark[href="product-bed-3000-700.html"]', 'product-bed-3000-700.html');
     await click('[data-product-request]', 'contacts.html?product=bed-3000-700&quantity=1#request');
     assert.equal(await evaluate('document.querySelector("#request-product").value'), 'bed-3000-700');
+    await openPage("catalog.html?category=piles");
+    const variantPrice = await evaluate(`(() => {
+      const card=document.querySelector('[data-catalog-view="cards"] [data-catalog-product="s60-30"]');
+      card.querySelectorAll('.preview-choice button')[1].click();
+      return {price:card.querySelector('.product-card__price').textContent.replace(/\\s/g,''), pressed:card.querySelectorAll('.preview-choice button')[1].getAttribute('aria-pressed')};
+    })()`);
+    assert.deepEqual(variantPrice, {price:'10350₽/шт.',pressed:'true'});
+    await click('[data-catalog-view="cards"] [data-catalog-product="s60-30"] .product-card__link', 'product-s60-30.html?variant=tu');
+    assert.equal(await evaluate('document.querySelector("#product-total").textContent.replace(/\\s/g, "")'), '10350₽');
+    await click('[data-product-request]', 'contacts.html?product=s60-30&quantity=1&variant=tu#request');
+    await evaluate('document.querySelector("#request-preview").requestSubmit()');
+    assert((await evaluate('document.querySelector("#request-result").textContent')).includes('С60.30 (ТУ)'));
     await openPage("index.html");
     if (width <= 1020) {
       const opened = await evaluate(`(() => {

@@ -117,8 +117,20 @@ if (quantityPanel) {
   const input = quantityPanel.querySelector("input");
   const total = quantityPanel.querySelector("output");
   const request = document.querySelector("[data-product-request]");
-  const unitPrice = Number(quantityPanel.dataset.unitPrice);
   const requestUrl = new URL(request.href);
+  const requestedVariant = new URLSearchParams(location.search).get("variant");
+  const productId = requestUrl.searchParams.get("product");
+  const productPrices = window.catalogPrices && window.catalogPrices[productId];
+  const variant = requestedVariant === "tu" ? "tu" : "gost";
+  const unitPrice = productPrices ? productPrices[variant] : Number(quantityPanel.dataset.unitPrice);
+  if (productPrices && requestedVariant) {
+    document.querySelector(".detail__price").innerHTML = `${formatRubles.format(unitPrice)} ₽ <small>/ шт.</small>`;
+    const note = document.createElement("p");
+    note.className = "subdued-note";
+    note.textContent = `Условный вариант: ${variant === "tu" ? "ТУ" : "ГОСТ"}.`;
+    quantityPanel.before(note);
+    requestUrl.searchParams.set("variant", variant);
+  }
 
   function updateQuantity() {
     const quantity = input.valueAsNumber;
@@ -170,7 +182,8 @@ if (requestPreview) {
       quantity.setCustomValidity("Введите целое количество изделий.");
     }
     if (!requestPreview.reportValidity()) return;
-    const mark = product.value ? product.selectedOptions[0].textContent : "индивидуальная партия";
+    const productVariant = params.get("variant");
+    const mark = product.value ? product.selectedOptions[0].textContent + (productVariant === "tu" ? " (ТУ)" : productVariant === "gost" ? " (ГОСТ)" : "") : "индивидуальная партия";
     const delivery = requestPreview.elements.delivery.value;
     const serviceText = service.value ? ` Услуга — ${service.selectedOptions[0].textContent.toLowerCase()}.` : "";
     const estimatedQuantity = calculation && Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0;

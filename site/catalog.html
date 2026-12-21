@@ -8,7 +8,10 @@
   <meta name="theme-color" content="#25282b">
   <title>Каталог — ГарантСваи</title>
   <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/catalog-prices.js" defer></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/catalog-cards.js" defer></script>
+  <link rel="stylesheet" href="assets/catalog-cards.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -46,8 +49,7 @@
     <section class="page-intro page-intro--compact">
       <div class="container">
         <nav class="breadcrumbs" aria-label="Вы находитесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Каталог железобетонных изделий</span></nav>
-        <h1>Каталог ЖБИ</h1>
-        <p>Сваи, фундаментные блоки, плиты, кольца, лотки и бетонные грядки. Выберите раздел и сравните характеристики.</p>
+        <h1 class="visually-hidden">Каталог ЖБИ</h1>
       </div>
     </section>
     <section class="section section--compact" aria-label="Изделия в каталоге">
@@ -63,7 +65,7 @@
             <a href="catalog.html?category=trays" data-category-choice="trays">Лотки и водоотведение</a>
         </nav></aside>
         <div class="catalog-content">
-        <p class="demo-note">Марки, цены, наличие, изображения и характеристики приведены для примера.</p>
+
         <div class="catalog-tools js-only" data-catalog-tools>
           <div class="catalog-filters">
             <label>Поиск<input type="search" id="catalog-search" placeholder="Марка, название или размеры"></label>
