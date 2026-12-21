@@ -145,6 +145,35 @@ try {
     }
 
     await openPage("index.html");
+    const dropdown = await evaluate(`(() => {
+      const trigger = document.querySelector('[data-category-trigger][href="catalog.html?category=beds"]');
+      trigger.click();
+      const panel = document.querySelector('#panel-beds');
+      return { expanded: trigger.getAttribute('aria-expanded'), visible: !panel.hidden,
+        titles: [...panel.querySelectorAll('.catalogue-dropdown__product-title')].map(x => x.textContent),
+        color: getComputedStyle(panel.querySelector('.catalogue-dropdown__title')).color };
+    })()`);
+    if (width === 1440 || width === 390) {
+      await evaluate('document.querySelector("#panel-beds").scrollIntoView({block: "center"})');
+      await screenshot(`${width}-beds-dropdown.png`);
+    }
+    assert.equal(dropdown.expanded, 'true');
+    assert(dropdown.visible);
+    assert.equal(dropdown.titles.length, 2);
+    assert.equal(dropdown.color, 'rgb(59, 98, 80)');
+    assert.equal(await evaluate('getComputedStyle(document.querySelector("#panel-beds .catalogue-dropdown__product-title")).color'), 'rgb(59, 98, 80)');
+    await evaluate('document.dispatchEvent(new KeyboardEvent("keydown", {key:"Escape"}))');
+    assert(await evaluate('document.querySelector("#panel-beds").hidden'));
+    if (width > 1020) {
+      await evaluate(`document.querySelector('[data-category-trigger][href="catalog.html?category=piles"]').dispatchEvent(new PointerEvent('pointerenter', {pointerType:'mouse'}))`);
+      assert(await evaluate('!document.querySelector("#panel-piles").hidden'));
+    }
+    await openPage('catalog.html?category=beds');
+    assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), 'Найдено: 2');
+    await click('.catalog-table a.catalog-mark[href="product-bed-3000-700.html"]', 'product-bed-3000-700.html');
+    await click('[data-product-request]', 'contacts.html?product=bed-3000-700&quantity=1#request');
+    assert.equal(await evaluate('document.querySelector("#request-product").value'), 'bed-3000-700');
+    await openPage("index.html");
     if (width <= 1020) {
       const opened = await evaluate(`(() => {
         const button = document.querySelector(".menu-toggle");
@@ -190,7 +219,7 @@ try {
       document.querySelector('[data-view-choice="table"]').click();
       return [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
     })()`);
-    assert.deepEqual(resetResult, ["С90.35", "С100.30", "2П30.18.30", "С80.30", "ЛК-300", "С60.30", "ФБС 24.4.6", "КС 10.9"]);
+    assert.deepEqual(resetResult, ["С90.35", "С100.30", "2П30.18.30", "С80.30", "ЛК-300", "С60.30", "ФБС 24.4.6", "Грядка бетонная 3000 × 900 × 200 мм", "Грядка бетонная 3000 × 700 × 200 мм", "КС 10.9"]);
     await click('.catalog-table a.catalog-mark[href="product-s90-35.html"]', "product-s90-35.html");
     const quantity = await evaluate(`(() => {
       document.querySelector('[data-quantity-step="1"]').click();

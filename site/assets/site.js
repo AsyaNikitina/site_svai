@@ -185,3 +185,40 @@ if (requestPreview) {
     result.hidden = true;
   });
 }
+
+// Выпадающие карточки разделов: наведение мыши, нажатие и клавиатура.
+const categoryShowcase = document.querySelector("[data-category-showcase]");
+if (categoryShowcase) {
+  const triggers = [...categoryShowcase.querySelectorAll("[data-category-trigger]")];
+  let active = null;
+  let closeTimer;
+  function closeCategory(restoreFocus = false) {
+    clearTimeout(closeTimer);
+    if (!active) return;
+    const previous = active;
+    document.getElementById(previous.getAttribute("aria-controls")).hidden = true;
+    previous.setAttribute("aria-expanded", "false");
+    active = null;
+    if (restoreFocus) previous.focus();
+  }
+  function openCategory(trigger) {
+    clearTimeout(closeTimer);
+    if (active === trigger) return;
+    closeCategory();
+    active = trigger;
+    trigger.setAttribute("aria-expanded", "true");
+    document.getElementById(trigger.getAttribute("aria-controls")).hidden = false;
+  }
+  triggers.forEach(trigger => {
+    trigger.addEventListener("pointerenter", event => { if (event.pointerType === "mouse") openCategory(trigger); });
+    trigger.addEventListener("click", event => { event.preventDefault(); active === trigger ? closeCategory() : openCategory(trigger); });
+  });
+  categoryShowcase.addEventListener("pointerleave", event => {
+    if (event.pointerType === "mouse") closeTimer = setTimeout(() => { if (!categoryShowcase.contains(document.activeElement)) closeCategory(); }, 200);
+  });
+  categoryShowcase.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  categoryShowcase.querySelectorAll(".catalogue-dropdown__close").forEach(button => button.addEventListener("click", () => closeCategory(true)));
+  document.addEventListener("keydown", event => { if (event.key === "Escape" && active) closeCategory(true); });
+  document.addEventListener("click", event => { if (!categoryShowcase.contains(event.target)) closeCategory(); });
+  categoryShowcase.addEventListener("focusout", () => setTimeout(() => { if (!categoryShowcase.contains(document.activeElement) && !categoryShowcase.matches(":hover")) closeCategory(); }, 0));
+}

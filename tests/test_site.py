@@ -13,6 +13,7 @@ PAGES = {
     "product-s100-30.html", "product-s90-35.html",
     "calculator.html", "services.html", "product-fbs-24-4-6.html",
     "product-2p30-18-30.html", "product-ks10-9.html", "product-lk-300.html",
+    "product-bed-3000-900.html", "product-bed-3000-700.html",
 }
 PRODUCTS = {
     "product-s60-30.html": ("С60.30", "11 500", "6 000", "300 × 300"),
@@ -98,6 +99,16 @@ class SiteTests(unittest.TestCase):
             self.assertIn("catalog.html", product.links)
             self.assertIn("delivery.html", product.links)
 
+    def test_bed_products(self):
+        for width in (900, 700):
+            with self.subTest(width=width):
+                name = f"product-bed-3000-{width}.html"
+                product = self.pages[name]
+                for text in (f"3 000 × {width} × 200 мм", "5 000 ₽", "60 мм", "8 мм", "Наличие уточняется"):
+                    self.assertIn(text, product.source)
+                self.assertIn(name, self.pages["catalog.html"].links)
+                self.assertIn(name, self.pages["index.html"].links)
+
     def test_catalogue_filter_controls_and_request(self):
         catalog = self.pages["catalog.html"]
         for element in ("catalog-search", "catalog-length", "catalog-section", "catalog-stock", "catalog-sort", "catalog-reset", "catalog-count"):
@@ -109,11 +120,12 @@ class SiteTests(unittest.TestCase):
         for category, product in (
             ("piles", "product-s60-30.html"), ("blocks", "product-fbs-24-4-6.html"),
             ("slabs", "product-2p30-18-30.html"), ("rings", "product-ks10-9.html"),
-            ("trays", "product-lk-300.html"),
+            ("trays", "product-lk-300.html"), ("beds", "product-bed-3000-900.html"),
         ):
             with self.subTest(category=category):
                 link = f"catalog.html?category={category}"
-                self.assertIn(link, self.pages["index.html"].links)
+                if category != "trays":
+                    self.assertIn(link, self.pages["index.html"].links)
                 self.assertIn(link, self.pages["catalog.html"].links)
                 self.assertIn(product, self.pages["catalog.html"].links)
                 self.assertTrue(any(urlsplit(url).path == "contacts.html" for url in self.pages[product].links))

@@ -133,3 +133,7 @@ Use case: product-mockup. Asset type: landscape 4:3 web catalogue photograph. Se
 Use case: photorealistic-natural. Asset type: wide 16:9 landscape website section photograph. Realistic construction site in northwestern Russia, compact crawler-mounted pile-driving rig installing a tall square-section solid precast reinforced concrete foundation pile, other gray piles stacked beside work area, workers wearing safety helmets and bright orange high-visibility clothing at safe distance, overcast sky, professional industrial documentary photograph, graphite and concrete-gray palette with restrained warm orange. No branding, text or watermark, no implausible geometry.
 
 </details>
+
+## Разделы и бетонные грядки
+
+На главной список изделий открывается наведением мыши или нажатием на раздел; Escape закрывает список. Товары, размеры и цены указаны в `index.html`, `catalog.html` и отдельных страницах `product-bed-3000-*.html`; при изменении обновляйте данные в каждом из этих мест. Изображение грядок — `assets/images/concrete-beds.jpg`. Основные цвета задаются в `assets/site.css`: `--orange: #f0c642` (жёлтый акцент) и `--green: #3b6250`; цвет названий в выпадающем списке указан в правилах `.catalogue-dropdown__title` и `.catalogue-dropdown__product-title`. Наличие грядок пока не подтверждено.
