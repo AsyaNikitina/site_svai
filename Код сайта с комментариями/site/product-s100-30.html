@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Страница отдельного товара с характеристиками и демонстрационной ценой. Это копия сайта с пояснениями к коду. -->
+<!-- Учебная копия. Рабочая версия находится в корневой папке site. -->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -9,43 +9,46 @@
   <meta name="theme-color" content="#25282b">
   <title>Свая С100.30 — ГарантСваи</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/header-layout.css">
+  <link rel="stylesheet" href="assets/section-layout.css">
+  <script src="assets/catalog-prices.js" defer></script>
+  <script src="assets/company.js" defer></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/callback.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <span class="topbar__location">Санкт-Петербург и Ленинградская область</span>
-      <span class="topbar__demo">Демонстрационная версия</span>
-    </div>
-  </div>
-  <!-- Общая шапка, поиск и мобильное меню. Такие элементы повторяются на каждой странице. -->
+<!-- Общая шапка: контакты из company.js, меню и обратный звонок. -->
   <header class="header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="ГарантСваи — главная"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Гарант<span>Сваи</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
-      <form class="header-search" action="catalog.html" method="get" role="search">
-        <label class="visually-hidden" for="site-search">Найти изделие по марке или размеру</label>
-        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
-        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
-      </form>
-      <!-- Ссылки главного меню. Относительные адреса открывают файлы из папки site. -->
-      <nav class="nav" id="main-menu" aria-label="Основное меню">
+      <div class="header-contacts" aria-label="Контактная информация">
+          <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
+          <span><span aria-hidden="true">✉</span> <span data-company-email>Уточняется</span></span>
+          <span><span aria-hidden="true">☎</span> <span data-company-phone>Уточняется</span></span>
+        </div>
+        <div class="header-messengers" aria-label="Мессенджеры">
+          <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
+          <button type="button" disabled title="Контакт Telegram уточняется" aria-label="Telegram — контакт уточняется">✈</button>
+        </div>
+      <!-- Основная навигация; на узких экранах открывается кнопкой меню. -->
+  <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html" aria-current="location">Каталог</a>
-          <a href="calculator.html">Калькулятор</a>
           <a href="services.html">Услуги</a>
           <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
+          <a href="calculator.html">Калькулятор</a>
           <a href="contacts.html">Контакты</a>
       </nav>
-      <div class="header__button"><a class="button button--primary" href="contacts.html">Связаться <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>
     </div>
   </header>
-  <!-- Основное содержимое этой страницы. -->
+  <!-- Основное содержимое текущей страницы. -->
   <main id="main-content">
     <div class="container detail-header"><nav class="breadcrumbs" aria-label="Вы находитесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><a href="catalog.html">Каталог</a><span aria-hidden="true">/</span><span aria-current="page">С100.30</span></nav></div>
     <section class="container detail" aria-labelledby="product-title">
@@ -61,12 +64,12 @@
         <p class="detail__price">19 000 ₽ <small>/ шт.</small></p>
         <p class="stock stock--order">Под заказ</p>
         <p class="demo-note">Цена, наличие и характеристики приведены для примера.</p>
-        <!-- Цена за единицу для пересчёта количества хранится в data-unit-price. -->
-        <div class="quantity-panel js-only" data-quantity-panel data-unit-price="19000">
+        <!-- Выбор количества и условный пересчёт стоимости. -->
+  <div class="quantity-panel js-only" data-quantity-panel data-unit-price="19000">
           <div><label for="product-quantity">Количество, шт.</label><div class="quantity-control"><button type="button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button><input id="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required><button type="button" data-quantity-step="1" aria-label="Увеличить количество">+</button></div></div>
           <div class="quantity-total"><span>Стоимость товаров</span><output id="product-total" aria-live="polite">19 000 ₽</output></div>
         </div>
-        <div class="actions"><a class="button button--primary" href="contacts.html?product=s100-30&amp;quantity=1#request" data-product-request>Запросить расчёт <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--outline" href="catalog.html">К каталогу <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="actions"><a class="link-arrow product-request-link" href="contacts.html?product=s100-30&amp;quantity=1#request" data-product-request>Запросить расчёт <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--outline" href="catalog.html">К каталогу <span class="arrow" aria-hidden="true">→</span></a></div>
         <p class="subdued-note detail-more"><a class="link-arrow" href="delivery.html">Условия доставки и оплаты <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
@@ -74,7 +77,6 @@
       <div class="container">
         <h2 class="section-title" id="specifications-title">Характеристики</h2>
         <p class="demo-note">Демонстрационные сведения об изделии.</p>
-        <!-- Характеристики товара в таблице. -->
         <table class="spec-table">
           <tbody>
             <tr><th scope="row">Марка</th><td>С100.30</td></tr>
@@ -90,7 +92,7 @@
       </div>
     </section>
   </main>
-  <!-- Подвал с информацией о компании и ссылками на разделы. -->
+  <!-- Подвал сайта с повторяющимися ссылками. -->
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">

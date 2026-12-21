@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- Контактные данные и демонстрационная форма обращения. Это копия сайта с пояснениями к коду. -->
+<!-- Учебная копия. Рабочая версия находится в корневой папке site. -->
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -9,43 +9,46 @@
   <meta name="theme-color" content="#25282b">
   <title>Контакты — ГарантСваи</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/header-layout.css">
+  <link rel="stylesheet" href="assets/section-layout.css">
+  <script src="assets/company.js" defer></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/callback.js" defer></script>
+  <script src="assets/request-form.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
-  <div class="topbar">
-    <div class="container topbar__inner">
-      <span class="topbar__location">Санкт-Петербург и Ленинградская область</span>
-      <span class="topbar__demo">Демонстрационная версия</span>
-    </div>
-  </div>
-  <!-- Общая шапка, поиск и мобильное меню. Такие элементы повторяются на каждой странице. -->
+<!-- Общая шапка: контакты из company.js, меню и обратный звонок. -->
   <header class="header">
     <div class="container header__inner">
       <a class="brand" href="index.html" aria-label="ГарантСваи — главная"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Гарант<span>Сваи</span></span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
-      <form class="header-search" action="catalog.html" method="get" role="search">
-        <label class="visually-hidden" for="site-search">Найти изделие по марке или размеру</label>
-        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
-        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
-      </form>
-      <!-- Ссылки главного меню. Относительные адреса открывают файлы из папки site. -->
-      <nav class="nav" id="main-menu" aria-label="Основное меню">
+      <div class="header-contacts" aria-label="Контактная информация">
+          <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
+          <span><span aria-hidden="true">✉</span> <span data-company-email>Уточняется</span></span>
+          <span><span aria-hidden="true">☎</span> <span data-company-phone>Уточняется</span></span>
+        </div>
+        <div class="header-messengers" aria-label="Мессенджеры">
+          <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
+          <button type="button" disabled title="Контакт Telegram уточняется" aria-label="Telegram — контакт уточняется">✈</button>
+        </div>
+      <!-- Основная навигация; на узких экранах открывается кнопкой меню. -->
+  <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
-          <a href="calculator.html">Калькулятор</a>
           <a href="services.html">Услуги</a>
           <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
+          <a href="calculator.html">Калькулятор</a>
           <a href="contacts.html" aria-current="page">Контакты</a>
       </nav>
-      <div class="header__button"><a class="button button--primary" href="contacts.html">Связаться <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>
     </div>
   </header>
-  <!-- Основное содержимое этой страницы. -->
+  <!-- Основное содержимое текущей страницы. -->
   <main id="main-content">
     <section class="page-intro">
       <div class="container">
@@ -61,8 +64,8 @@
           <dl class="contact-list">
             <div><dt>Город</dt><dd>Санкт-Петербург</dd></div>
             <div><dt>Адрес производства</dt><dd>Уточняется</dd></div>
-            <div><dt>Телефон отдела продаж</dt><dd>Уточняется</dd></div>
-            <div><dt>Электронная почта</dt><dd>Уточняется</dd></div>
+            <div><dt>Телефон отдела продаж</dt><dd data-company-phone>Уточняется</dd></div>
+            <div><dt>Электронная почта</dt><dd data-company-email>Уточняется</dd></div>
             <div><dt>Режим работы</dt><dd>Уточняется</dd></div>
           </dl>
           <p class="subdued-note detail-more">Контакты будут опубликованы после подтверждения владельцами компании.</p>
@@ -78,30 +81,32 @@
     <section class="section section--white section--tight" id="request" aria-labelledby="request-title">
       <div class="container request-section">
         <div><h2 id="request-title">Запросить расчёт</h2><p>Оставьте параметры партии, чтобы увидеть, как будет оформляться обращение к менеджеру.</p><p class="demo-note detail-more">Демонстрационная форма. Используйте только тестовые данные. Отправка и сохранение заявки будут подключены на следующем этапе.</p></div>
-        <!-- Форма только показывает введённые параметры; отправка и сохранение не подключены. -->
-        <form id="request-preview" class="request-form js-only">
-          <div class="request-fields">
-            <label>Марка изделия<select id="request-product" name="product"><option value="">Индивидуальный запрос</option>
+        <!-- Локальная форма предварительного просмотра: не отправляет данные. -->
+  <form id="request-preview" class="request-form js-only">
+          <fieldset class="preview-fieldset"><legend>Изделия</legend><div id="request-products"></div><button type="button" class="add-product" id="add-product">＋ Добавить изделие</button></fieldset>
+          <fieldset class="preview-fieldset"><legend>Услуги <small>Можно выбрать несколько</small></legend><div class="services-choices">
+            <label><input type="checkbox" name="services" value="delivery"> Доставка</label><label><input type="checkbox" name="services" value="unloading"> Разгрузка</label><label><input type="checkbox" name="services" value="installation"> Установка свай</label><label><input type="checkbox" name="services" value="dismantling"> Демонтаж старых свай</label><label><input type="checkbox" name="services" value="other"> Другие работы</label>
+          </div></fieldset>
+          <div class="request-fields"><fieldset class="preview-fieldset request-wide"><legend>Покупатель</legend><div class="customer-types"><label><input type="radio" name="customerType" value="individual" checked> Физическое лицо</label><label><input type="radio" name="customerType" value="business"> Юридическое лицо</label></div></fieldset>
+            <label><span id="customer-label">Имя физического лица</span><input id="customer-name" name="name" placeholder="Ваше имя" autocomplete="off"></label><label>Телефон<input name="phone" type="tel" placeholder="Ваш телефон" autocomplete="off"></label>
+            <label class="request-wide">Способ получения<select name="delivery"><option>Самовывоз</option><option>Доставка за счёт покупателя</option><option>Доставка за счёт производителя</option></select></label>
+            <label class="request-wide">Комментарий<textarea id="request-comment" name="comment" rows="3" placeholder="Адрес доставки, сроки, дополнительные условия"></textarea></label>
+            <label class="request-wide">Прикрепить файл (например, реквизиты)<input id="request-file" type="file" name="attachment"><small>В демонстрационной версии файл не отправляется и не сохраняется. Используйте тестовый файл.</small></label>
+          </div><button class="button button--primary" type="submit">Посмотреть заявку <span class="arrow" aria-hidden="true">→</span></button>
+          <p id="request-result" class="request-result" aria-live="polite" hidden></p>
+          <template id="product-template"><div class="product-line"><label>Марка изделия<select class="request-product" name="product[]"><option value="">Выберите изделие</option>
                     <optgroup label="Сваи"><option value="s60-30">С60.30</option>
                     <option value="s80-30">С80.30</option>
                     <option value="s100-30">С100.30</option>
                     <option value="s90-35">С90.35</option></optgroup>
+                    <optgroup label="Бетонные грядки"><option value="bed-3000-900">Грядка бетонная ГБ1</option><option value="bed-3000-700">Грядка бетонная ГБ2</option></optgroup>
                     <optgroup label="Другие ЖБИ"><option value="fbs-24-4-6">ФБС 24.4.6</option><option value="2p30-18-30">2П30.18.30</option><option value="ks10-9">КС 10.9</option><option value="lk-300">ЛК-300</option></optgroup>
-                  </select></label>
-            <label>Количество изделий, шт.<input id="request-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
-            <label>Имя (пример)<input name="name" placeholder="Тестовое имя" autocomplete="off"></label>
-            <label>Телефон (пример)<input name="phone" type="tel" placeholder="Тестовый номер" autocomplete="off"></label>
-            <label class="request-wide">Услуга<select id="request-service" name="service"><option value="">Без дополнительной услуги</option><option value="delivery">Доставка ЖБИ</option><option value="unloading">Разгрузка ЖБИ</option><option value="installation">Установка свай</option><option value="dismantling">Демонтаж старых свай</option><option value="other">Другие работы</option></select></label>
-            <label class="request-wide">Способ получения<select name="delivery"><option>Самовывоз</option><option>Доставка за счёт покупателя</option><option>Доставка за счёт производителя</option></select></label>
-            <label class="request-wide">Комментарий<textarea id="request-comment" name="comment" rows="3" placeholder="Размеры партии, регион, дополнительные условия"></textarea></label>
-          </div>
-          <button class="button button--primary" type="submit">Посмотреть заявку <span class="arrow" aria-hidden="true">→</span></button>
-          <p id="request-result" class="request-result" aria-live="polite" hidden></p>
+                  </select></label><label>Количество, шт.<input class="request-quantity" name="quantity[]" type="number" min="1" step="1" value="1" required></label><button type="button" class="remove-product" aria-label="Убрать изделие">×</button></div></template>
         </form>
       </div>
     </section>
   </main>
-  <!-- Подвал с информацией о компании и ссылками на разделы. -->
+  <!-- Подвал сайта с повторяющимися ссылками. -->
   <footer class="footer">
     <div class="container">
       <div class="footer__grid">

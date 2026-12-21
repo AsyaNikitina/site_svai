@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Демонстрационные марки железобетонных изделий, характеристики и цены.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#25282b">
+  <title>Каталог — ГарантСваи</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/header-layout.css">
+  <link rel="stylesheet" href="assets/section-layout.css">
+  <script src="assets/catalog-prices.js" defer></script>
+  <script src="assets/company.js" defer></script>
+  <script src="assets/site.js" defer></script>
+  <script src="assets/callback.js" defer></script>
+  <script src="assets/catalog-cards.js" defer></script>
+  <script src="assets/catalog-select.js" defer></script>
+  <link rel="stylesheet" href="assets/catalog-cards.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+<header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="ГарантСваи — главная"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Гарант<span>Сваи</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <div class="header-contacts" aria-label="Контактная информация">
+          <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
+          <span><span aria-hidden="true">✉</span> <span data-company-email>Уточняется</span></span>
+          <span><span aria-hidden="true">☎</span> <span data-company-phone>Уточняется</span></span>
+        </div>
+        <div class="header-messengers" aria-label="Мессенджеры">
+          <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
+          <button type="button" disabled title="Контакт Telegram уточняется" aria-label="Telegram — контакт уточняется">✈</button>
+        </div>
+      <nav class="nav" id="main-menu" aria-label="Основное меню">
+          <a href="index.html">Главная</a>
+          <a href="catalog.html" aria-current="page">Каталог</a>
+          <a href="services.html">Услуги</a>
+          <a href="delivery.html">Доставка и оплата</a>
+          <a href="production.html">Производство</a>
+          <a href="documents.html">Документы</a>
+          <a href="calculator.html">Калькулятор</a>
+          <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>
+    </div>
+  </header>
+  <main id="main-content">
+    <section class="page-intro page-intro--compact">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Вы находитесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Каталог железобетонных изделий</span></nav>
+        <h1 class="visually-hidden">Каталог ЖБИ</h1>
+        <p>Железобетонные изделия: выберите раздел, сравните характеристики и цены.</p>
+      </div>
+    </section>
+    <section class="section section--compact" aria-label="Изделия в каталоге">
+      <div class="container catalog-layout">
+        <aside class="catalog-sidebar"><h2>Разделы каталога</h2><button class="catalog-section-toggle js-only" type="button" aria-expanded="false" aria-controls="catalog-categories">Разделы каталога <span aria-hidden="true">⌄</span></button>
+        <nav class="category-nav" id="catalog-categories" aria-label="Разделы каталога">
+            <a href="catalog.html" data-category-choice="all">Все изделия</a>
+            <a href="catalog.html?category=piles" data-category-choice="piles">Железобетонные сваи</a>
+            <a href="catalog.html?category=blocks" data-category-choice="blocks">Фундаментные блоки</a>
+            <a href="catalog.html?category=slabs" data-category-choice="slabs">Дорожные плиты</a>
+            <a href="catalog.html?category=rings" data-category-choice="rings">Кольца и колодцы</a>
+            <a href="catalog.html?category=beds" data-category-choice="beds">Грядки бетонные</a>
+            <a href="catalog.html?category=trays" data-category-choice="trays">Лотки и водоотведение</a>
+        </nav></aside>
+        <div class="catalog-content">
+
+        <div class="catalog-tools js-only" data-catalog-tools>
+          <button class="catalog-filter-toggle js-only" type="button" aria-expanded="false" aria-controls="catalog-filters">Поиск и фильтры <span aria-hidden="true">⌄</span></button>
+          <div class="catalog-filters" id="catalog-filters">
+            <label>Поиск<input type="search" id="catalog-search" placeholder="Марка, название или размеры"></label>
+            <label data-pile-filter>Длина свай<select id="catalog-length"><option value="">Все</option><option value="6000">6 м</option><option value="8000">8 м</option><option value="9000">9 м</option><option value="10000">10 м</option></select></label>
+            <label data-pile-filter>Сечение свай<select id="catalog-section"><option value="">Все</option><option value="300">300 × 300 мм</option><option value="350">350 × 350 мм</option></select></label>
+            <label>Наличие<select id="catalog-stock"><option value="">Все</option><option value="available">В наличии</option><option value="order">Под заказ</option></select></label>
+            <label>Сортировка<select id="catalog-sort"><option value="default">По умолчанию</option><option value="price-asc">Цена по возрастанию</option><option value="price-desc">Цена по убыванию</option><option value="length">По длине</option></select></label>
+            <button class="filter-reset" type="button" id="catalog-reset">Сбросить</button>
+          </div>
+          <div class="catalog-toolbar">
+            <p id="catalog-count" aria-live="polite">Найдено: 10</p>
+            <div class="view-switch" role="group" aria-label="Вид каталога"><button type="button" data-view-choice="table" aria-pressed="false">Таблица</button><button type="button" data-view-choice="cards" aria-pressed="true">Карточки</button></div>
+          </div>
+        </div>
+        <div class="catalog-table-wrap" data-catalog-view="table" hidden tabindex="0" aria-label="Таблица с ценами ЖБИ">
+          <table class="catalog-table">
+            <thead><tr><th scope="col">Фото</th><th scope="col">Марка</th><th scope="col">Размеры</th><th scope="col">Масса</th><th scope="col">Наличие</th><th scope="col">Цена</th><th scope="col">Действия</th></tr></thead>
+            <tbody>
+            <tr data-catalog-product="s60-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С60.30" data-length="6000" data-section="300" data-price="11500" data-stock="80">
+              <td><a href="product-s60-30.html" aria-label="Фото сваи С60.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С60.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s60-30.html">С60.30</a><small>Забивная свая</small></td>
+              <td>6 000 × 300 × 300 мм</td>
+              <td>1 350 кг</td>
+              <td><span class="stock">В наличии, 80 шт.</span></td>
+              <td><strong class="catalog-price">11 500 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-s60-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s60-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="s80-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С80.30" data-length="8000" data-section="300" data-price="15200" data-stock="40">
+              <td><a href="product-s80-30.html" aria-label="Фото сваи С80.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С80.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s80-30.html">С80.30</a><small>Забивная свая</small></td>
+              <td>8 000 × 300 × 300 мм</td>
+              <td>1 800 кг</td>
+              <td><span class="stock">В наличии, 40 шт.</span></td>
+              <td><strong class="catalog-price">15 200 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-s80-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s80-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="s100-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С100.30" data-length="10000" data-section="300" data-price="19000" data-stock="0">
+              <td><a href="product-s100-30.html" aria-label="Фото сваи С100.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С100.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s100-30.html">С100.30</a><small>Забивная свая</small></td>
+              <td>10 000 × 300 × 300 мм</td>
+              <td>2 250 кг</td>
+              <td><span class="stock stock--order">Под заказ</span></td>
+              <td><strong class="catalog-price">19 000 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-s100-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s100-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="s90-35" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С90.35" data-length="9000" data-section="350" data-price="23800" data-stock="25">
+              <td><a href="product-s90-35.html" aria-label="Фото сваи С90.35"><img src="assets/images/piles-350.jpg" alt="Иллюстрация сваи С90.35" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s90-35.html">С90.35</a><small>Забивная свая</small></td>
+              <td>9 000 × 350 × 350 мм</td>
+              <td>2 760 кг</td>
+              <td><span class="stock">В наличии, 25 шт.</span></td>
+              <td><strong class="catalog-price">23 800 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-s90-35.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s90-35&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="fbs-24-4-6" data-category="blocks" data-name="Фундаментный блок" data-dimensions="2 380 × 400 × 580 мм" data-mark="ФБС 24.4.6" data-length="" data-section="" data-price="8200" data-stock="30">
+              <td><a href="product-fbs-24-4-6.html" aria-label="Фото изделия ФБС 24.4.6"><img src="assets/images/blocks.jpg" alt="Иллюстрация изделия ФБС 24.4.6" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-fbs-24-4-6.html">ФБС 24.4.6</a><small>Фундаментный блок</small></td>
+              <td>2 380 × 400 × 580 мм</td><td>1 300 кг</td><td><span class="stock">В наличии, 30 шт.</span></td>
+              <td><strong class="catalog-price">8 200 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-fbs-24-4-6.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=fbs-24-4-6&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="2p30-18-30" data-category="slabs" data-name="Дорожная плита" data-dimensions="3 000 × 1 750 × 170 мм" data-mark="2П30.18.30" data-length="" data-section="" data-price="18000" data-stock="20">
+              <td><a href="product-2p30-18-30.html" aria-label="Фото изделия 2П30.18.30"><img src="assets/images/slabs.jpg" alt="Иллюстрация изделия 2П30.18.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-2p30-18-30.html">2П30.18.30</a><small>Дорожная плита</small></td>
+              <td>3 000 × 1 750 × 170 мм</td><td>2 200 кг</td><td><span class="stock">В наличии, 20 шт.</span></td>
+              <td><strong class="catalog-price">18 000 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-2p30-18-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=2p30-18-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="ks10-9" data-category="rings" data-name="Кольцо колодезное" data-dimensions="Ø 1 000 × 890 мм" data-mark="КС 10.9" data-length="" data-section="" data-price="4200" data-stock="35">
+              <td><a href="product-ks10-9.html" aria-label="Фото изделия КС 10.9"><img src="assets/images/rings.jpg" alt="Иллюстрация изделия КС 10.9" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-ks10-9.html">КС 10.9</a><small>Кольцо колодезное</small></td>
+              <td>Ø 1 000 × 890 мм</td><td>600 кг</td><td><span class="stock">В наличии, 35 шт.</span></td>
+              <td><strong class="catalog-price">4 200 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-ks10-9.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=ks10-9&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="lk-300" data-category="trays" data-name="Лоток железобетонный" data-dimensions="3 000 × 900 × 600 мм" data-mark="ЛК-300" data-length="" data-section="" data-price="13500" data-stock="0">
+              <td><a href="product-lk-300.html" aria-label="Фото изделия ЛК-300"><img src="assets/images/trays.jpg" alt="Иллюстрация изделия ЛК-300" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-lk-300.html">ЛК-300</a><small>Лоток железобетонный</small></td>
+              <td>3 000 × 900 × 600 мм</td><td>1 000 кг</td><td><span class="stock stock--order">Под заказ</span></td>
+              <td><strong class="catalog-price">13 500 ₽</strong><small>за шт.</small></td>
+              <td><a class="link-arrow catalog-more" href="product-lk-300.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=lk-300&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="bed-3000-900" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 900 × 200 мм" data-mark="Грядка бетонная ГБ1" data-length="" data-section="" data-price="5000" data-stock="-1"><td><a href="product-bed-3000-900.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a></td><td><a class="catalog-mark" href="product-bed-3000-900.html">Грядка бетонная ГБ1</a><small>Арматура 8 мм, толщина 60 мм</small></td><td>3 000 × 900 × 200 мм</td><td>Уточняется</td><td>Наличие уточняется</td><td><strong class="catalog-price">5 000 ₽</strong><small>за шт.</small></td><td><a class="link-arrow catalog-more" href="product-bed-3000-900.html">Подробнее →</a><a class="catalog-request" href="contacts.html?product=bed-3000-900&amp;quantity=1#request">Запросить расчёт</a></td></tr>
+            <tr data-catalog-product="bed-3000-700" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 700 × 200 мм" data-mark="Грядка бетонная ГБ2" data-length="" data-section="" data-price="5000" data-stock="-1"><td><a href="product-bed-3000-700.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a></td><td><a class="catalog-mark" href="product-bed-3000-700.html">Грядка бетонная ГБ2</a><small>Арматура 8 мм, толщина 60 мм</small></td><td>3 000 × 700 × 200 мм</td><td>Уточняется</td><td>Наличие уточняется</td><td><strong class="catalog-price">5 000 ₽</strong><small>за шт.</small></td><td><a class="link-arrow catalog-more" href="product-bed-3000-700.html">Подробнее →</a><a class="catalog-request" href="contacts.html?product=bed-3000-700&amp;quantity=1#request">Запросить расчёт</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="product-grid catalog-cards" data-catalog-view="cards">
+          <article class="product-card" data-catalog-product="s60-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С60.30" data-length="6000" data-section="300" data-price="11500" data-stock="80">
+            <a class="product-card__visual" href="product-s60-30.html" aria-label="Посмотреть сваю С60.30">
+              <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s60-30.html">С60.30</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>6 м</dd></div>
+                <div><dt>Сечение</dt><dd>300 × 300 мм</dd></div>
+              </dl>
+              <p class="stock">В наличии, 80 шт.</p>
+              <p class="product-card__price">11 500 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s60-30.html" aria-label="Подробнее о свае С60.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="s80-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С80.30" data-length="8000" data-section="300" data-price="15200" data-stock="40">
+            <a class="product-card__visual" href="product-s80-30.html" aria-label="Посмотреть сваю С80.30">
+              <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s80-30.html">С80.30</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>8 м</dd></div>
+                <div><dt>Сечение</dt><dd>300 × 300 мм</dd></div>
+              </dl>
+              <p class="stock">В наличии, 40 шт.</p>
+              <p class="product-card__price">15 200 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s80-30.html" aria-label="Подробнее о свае С80.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="s100-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С100.30" data-length="10000" data-section="300" data-price="19000" data-stock="0">
+            <a class="product-card__visual" href="product-s100-30.html" aria-label="Посмотреть сваю С100.30">
+              <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s100-30.html">С100.30</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>10 м</dd></div>
+                <div><dt>Сечение</dt><dd>300 × 300 мм</dd></div>
+              </dl>
+              <p class="stock stock--order">Под заказ</p>
+              <p class="product-card__price">19 000 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s100-30.html" aria-label="Подробнее о свае С100.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="s90-35" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С90.35" data-length="9000" data-section="350" data-price="23800" data-stock="25">
+            <a class="product-card__visual" href="product-s90-35.html" aria-label="Посмотреть сваю С90.35">
+              <img src="assets/images/piles-350.jpg" alt="Пример железобетонных свай сечением 350 × 350 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s90-35.html">С90.35</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>9 м</dd></div>
+                <div><dt>Сечение</dt><dd>350 × 350 мм</dd></div>
+              </dl>
+              <p class="stock">В наличии, 25 шт.</p>
+              <p class="product-card__price">23 800 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s90-35.html" aria-label="Подробнее о свае С90.35">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="fbs-24-4-6" data-category="blocks" data-name="Фундаментный блок" data-dimensions="2 380 × 400 × 580 мм" data-mark="ФБС 24.4.6" data-length="" data-section="" data-price="8200" data-stock="30">
+            <a class="product-card__visual" href="product-fbs-24-4-6.html" aria-label="Посмотреть изделие ФБС 24.4.6"><img src="assets/images/blocks.jpg" alt="Иллюстрация изделия ФБС 24.4.6" loading="lazy" width="1200" height="900"></a>
+            <div class="product-card__body"><h3 class="product-card__title"><a href="product-fbs-24-4-6.html">ФБС 24.4.6</a></h3><p class="product-card__type">Фундаментный блок</p>
+              <dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>2 380 × 400 × 580 мм</dd></div><div><dt>Масса</dt><dd>1 300 кг</dd></div></dl>
+              <p class="stock">В наличии, 30 шт.</p><p class="product-card__price">8 200 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-fbs-24-4-6.html" aria-label="Подробнее об изделии ФБС 24.4.6">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="2p30-18-30" data-category="slabs" data-name="Дорожная плита" data-dimensions="3 000 × 1 750 × 170 мм" data-mark="2П30.18.30" data-length="" data-section="" data-price="18000" data-stock="20">
+            <a class="product-card__visual" href="product-2p30-18-30.html" aria-label="Посмотреть изделие 2П30.18.30"><img src="assets/images/slabs.jpg" alt="Иллюстрация изделия 2П30.18.30" loading="lazy" width="1200" height="900"></a>
+            <div class="product-card__body"><h3 class="product-card__title"><a href="product-2p30-18-30.html">2П30.18.30</a></h3><p class="product-card__type">Дорожная плита</p>
+              <dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 1 750 × 170 мм</dd></div><div><dt>Масса</dt><dd>2 200 кг</dd></div></dl>
+              <p class="stock">В наличии, 20 шт.</p><p class="product-card__price">18 000 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-2p30-18-30.html" aria-label="Подробнее об изделии 2П30.18.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="ks10-9" data-category="rings" data-name="Кольцо колодезное" data-dimensions="Ø 1 000 × 890 мм" data-mark="КС 10.9" data-length="" data-section="" data-price="4200" data-stock="35">
+            <a class="product-card__visual" href="product-ks10-9.html" aria-label="Посмотреть изделие КС 10.9"><img src="assets/images/rings.jpg" alt="Иллюстрация изделия КС 10.9" loading="lazy" width="1200" height="900"></a>
+            <div class="product-card__body"><h3 class="product-card__title"><a href="product-ks10-9.html">КС 10.9</a></h3><p class="product-card__type">Кольцо колодезное</p>
+              <dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>Ø 1 000 × 890 мм</dd></div><div><dt>Масса</dt><dd>600 кг</dd></div></dl>
+              <p class="stock">В наличии, 35 шт.</p><p class="product-card__price">4 200 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-ks10-9.html" aria-label="Подробнее об изделии КС 10.9">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="lk-300" data-category="trays" data-name="Лоток железобетонный" data-dimensions="3 000 × 900 × 600 мм" data-mark="ЛК-300" data-length="" data-section="" data-price="13500" data-stock="0">
+            <a class="product-card__visual" href="product-lk-300.html" aria-label="Посмотреть изделие ЛК-300"><img src="assets/images/trays.jpg" alt="Иллюстрация изделия ЛК-300" loading="lazy" width="1200" height="900"></a>
+            <div class="product-card__body"><h3 class="product-card__title"><a href="product-lk-300.html">ЛК-300</a></h3><p class="product-card__type">Лоток железобетонный</p>
+              <dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 900 × 600 мм</dd></div><div><dt>Масса</dt><dd>1 000 кг</dd></div></dl>
+              <p class="stock stock--order">Под заказ</p><p class="product-card__price">13 500 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-lk-300.html" aria-label="Подробнее об изделии ЛК-300">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card" data-catalog-product="bed-3000-900" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 900 × 200 мм" data-mark="Грядка бетонная ГБ1" data-length="" data-section="" data-price="5000" data-stock="-1"><a class="product-card__visual" href="product-bed-3000-900.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a><div class="product-card__body"><h3 class="product-card__title"><a href="product-bed-3000-900.html">Грядка бетонная ГБ1</a></h3><p class="product-card__type">Армированная бетонная грядка</p><dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 900 × 200 мм</dd></div><div><dt>Толщина</dt><dd>60 мм</dd></div><div><dt>Арматура</dt><dd>8 мм</dd></div></dl><p>Наличие уточняется</p><p class="product-card__price">5 000 ₽ <small>/ шт.</small></p><a class="link-arrow product-card__link" href="product-bed-3000-900.html">Подробнее →</a></div></article>
+          <article class="product-card" data-catalog-product="bed-3000-700" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 700 × 200 мм" data-mark="Грядка бетонная ГБ2" data-length="" data-section="" data-price="5000" data-stock="-1"><a class="product-card__visual" href="product-bed-3000-700.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a><div class="product-card__body"><h3 class="product-card__title"><a href="product-bed-3000-700.html">Грядка бетонная ГБ2</a></h3><p class="product-card__type">Армированная бетонная грядка</p><dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 700 × 200 мм</dd></div><div><dt>Толщина</dt><dd>60 мм</dd></div><div><dt>Арматура</dt><dd>8 мм</dd></div></dl><p>Наличие уточняется</p><p class="product-card__price">5 000 ₽ <small>/ шт.</small></p><a class="link-arrow product-card__link" href="product-bed-3000-700.html">Подробнее →</a></div></article>
+        </div>
+        <p class="empty-result" id="catalog-empty" hidden>По заданным параметрам ничего не найдено. Измените поиск или сбросьте фильтры.</p>
+        <div class="detail-more"><a class="link-arrow" href="contacts.html">Контакты производителя <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="ГарантСваи — главная"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Гарант<span>Сваи</span></span></a>
+          <p class="footer__description">Железобетонные сваи, другие ЖБИ и услуги. Санкт-Петербург и Ленинградская область.</p>
+        </div>
+        <div>
+          <p class="footer__title">Разделы сайта</p>
+          <nav class="footer__links" aria-label="Разделы в подвале">
+            <a href="catalog.html">Каталог</a>
+            <a href="calculator.html">Калькулятор</a>
+            <a href="services.html">Услуги</a>
+            <a href="delivery.html">Доставка и оплата</a>
+            <a href="production.html">Производство</a>
+            <a href="documents.html">Документы</a>
+            <a href="contacts.html">Контакты</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer__title">ГарантСваи</p>
+          <p class="footer__description">Санкт-Петербург<br>Контакты отдела продаж уточняются.</p>
+          <a class="link-arrow" href="contacts.html">Контакты <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="footer__bottom"><span>© ГарантСваи, 2026</span><span>Демонстрационные материалы для согласования</span></div>
+    </div>
+  </footer>
+</body>
+</html>

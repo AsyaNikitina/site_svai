@@ -1,19 +1,18 @@
+// Условная модель, которая не заменяет инженерный расчёт свай.
 // Условные коэффициенты только для демонстрационной модели интерфейса.
 const demoBuildingLoads = Object.freeze({
   bath: 6, frame: 8, cabin: 4, wood: 10, masonry: 15, terrace: 3,
 });
-// Условные коэффициенты грунта в сотых долях: 100 означает 1,00.
 const demoSoilFactors = Object.freeze({
   sand: 100, "sandy-loam": 95, loam: 90, clay: 85,
 });
 
-// Проверяем исходные данные и возвращаем условную оценку количества свай.
+// Условная формула не является инженерным расчётом.
 function calculateDemoPileCount({ area, building, soil, length, size }) {
   const areaTenths = Math.round(area * 10);
   const lengthTenths = Math.round(length * 10);
   const load = demoBuildingLoads[building];
   const factor = demoSoilFactors[soil];
-  // Допустимые диапазоны заданы для демонстрационной модели.
   const valid = Number.isFinite(area) && area >= 1 && area <= 10000 &&
     Math.abs(area * 10 - areaTenths) < 1e-8 &&
     Number.isFinite(length) && length >= 1 && length <= 24 &&
@@ -24,7 +23,6 @@ function calculateDemoPileCount({ area, building, soil, length, size }) {
 
   if (!valid) return null;
 
-  // Условная нагрузка здания и условная нагрузка на одну сваю.
   const totalLoad = area * load;
   const capacity = 40 * (length / 3) * (size / 200) * (factor / 100);
   // Целые множители сохраняют точную границу округления при вводе десятых долей.
@@ -34,10 +32,8 @@ function calculateDemoPileCount({ area, building, soil, length, size }) {
   return { totalLoad, capacity, loadCount, count: Math.max(4, loadCount), load, factor: factor / 100 };
 }
 
-// Экспорт позволяет запустить автоматические тесты в Node.js.
 if (typeof module !== "undefined") module.exports = { calculateDemoPileCount };
 
-// В браузере связываем расчёт с полями страницы и результатом.
 if (typeof document !== "undefined") {
   const form = document.querySelector("#pile-calculator");
 
@@ -55,7 +51,6 @@ if (typeof document !== "undefined") {
     const request = document.querySelector("#calc-request");
     const numberFormat = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 2 });
 
-    // Пересчитываем результат и формируем ссылку на запрос специалисту.
     function calculate() {
       sizeLabel.textContent = shape.value === "round" ? "Диаметр сваи, мм" : "Сторона сечения, мм";
       const values = { area: area.valueAsNumber, building: building.value, soil: soil.value, length: length.valueAsNumber, size: size.valueAsNumber };
@@ -86,7 +81,6 @@ if (typeof document !== "undefined") {
       request.href = link.href;
     }
 
-    // Пересчитываем при изменении полей, отправке формы и сбросе.
     form.addEventListener("input", calculate);
     form.addEventListener("change", calculate);
     form.addEventListener("submit", event => {
