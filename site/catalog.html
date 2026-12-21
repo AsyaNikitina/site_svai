@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/header-layout.css">
   <link rel="stylesheet" href="assets/section-layout.css">
   <script src="assets/catalog-prices.js" defer></script>
+  <script src="assets/company.js" defer></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/callback.js" defer></script>
   <script src="assets/catalog-cards.js" defer></script>
@@ -26,8 +27,8 @@
       </button>
       <div class="header-contacts" aria-label="Контактная информация">
           <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
-          <span><span aria-hidden="true">✉</span> info@garantsvai.example (пример)</span>
-          <span><span aria-hidden="true">☎</span> +7 (812) 000-00-00 (пример)</span>
+          <span><span aria-hidden="true">✉</span> <span data-company-email>Уточняется</span></span>
+          <span><span aria-hidden="true">☎</span> <span data-company-phone>Уточняется</span></span>
         </div>
         <div class="header-messengers" aria-label="Мессенджеры">
           <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
@@ -40,7 +41,7 @@
           <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
-          <a href="calculator.html">Калькулятор свай</a>
+          <a href="calculator.html">Калькулятор</a>
           <a href="contacts.html">Контакты</a>
       </nav>
       <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>
@@ -51,12 +52,13 @@
       <div class="container">
         <nav class="breadcrumbs" aria-label="Вы находитесь"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Каталог железобетонных изделий</span></nav>
         <h1 class="visually-hidden">Каталог ЖБИ</h1>
+        <p>Железобетонные изделия: выберите раздел, сравните характеристики и цены.</p>
       </div>
     </section>
     <section class="section section--compact" aria-label="Изделия в каталоге">
       <div class="container catalog-layout">
-        <aside class="catalog-sidebar"><h2>Разделы каталога</h2>
-        <nav class="category-nav" aria-label="Разделы каталога">
+        <aside class="catalog-sidebar"><h2>Разделы каталога</h2><button class="catalog-section-toggle js-only" type="button" aria-expanded="false" aria-controls="catalog-categories">Разделы каталога <span aria-hidden="true">⌄</span></button>
+        <nav class="category-nav" id="catalog-categories" aria-label="Разделы каталога">
             <a href="catalog.html" data-category-choice="all">Все изделия</a>
             <a href="catalog.html?category=piles" data-category-choice="piles">Железобетонные сваи</a>
             <a href="catalog.html?category=blocks" data-category-choice="blocks">Фундаментные блоки</a>
@@ -68,7 +70,8 @@
         <div class="catalog-content">
 
         <div class="catalog-tools js-only" data-catalog-tools>
-          <div class="catalog-filters">
+          <button class="catalog-filter-toggle js-only" type="button" aria-expanded="false" aria-controls="catalog-filters">Поиск и фильтры <span aria-hidden="true">⌄</span></button>
+          <div class="catalog-filters" id="catalog-filters">
             <label>Поиск<input type="search" id="catalog-search" placeholder="Марка, название или размеры"></label>
             <label data-pile-filter>Длина свай<select id="catalog-length"><option value="">Все</option><option value="6000">6 м</option><option value="8000">8 м</option><option value="9000">9 м</option><option value="10000">10 м</option></select></label>
             <label data-pile-filter>Сечение свай<select id="catalog-section"><option value="">Все</option><option value="300">300 × 300 мм</option><option value="350">350 × 350 мм</option></select></label>
@@ -92,7 +95,7 @@
               <td>1 350 кг</td>
               <td><span class="stock">В наличии, 80 шт.</span></td>
               <td><strong class="catalog-price">11 500 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-s60-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s60-30&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-s60-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s60-30&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="s80-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С80.30" data-length="8000" data-section="300" data-price="15200" data-stock="40">
               <td><a href="product-s80-30.html" aria-label="Фото сваи С80.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С80.30" loading="lazy" width="1200" height="900"></a></td>
@@ -101,7 +104,7 @@
               <td>1 800 кг</td>
               <td><span class="stock">В наличии, 40 шт.</span></td>
               <td><strong class="catalog-price">15 200 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-s80-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s80-30&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-s80-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s80-30&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="s100-30" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С100.30" data-length="10000" data-section="300" data-price="19000" data-stock="0">
               <td><a href="product-s100-30.html" aria-label="Фото сваи С100.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С100.30" loading="lazy" width="1200" height="900"></a></td>
@@ -110,7 +113,7 @@
               <td>2 250 кг</td>
               <td><span class="stock stock--order">Под заказ</span></td>
               <td><strong class="catalog-price">19 000 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-s100-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s100-30&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-s100-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s100-30&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="s90-35" data-category="piles" data-name="Железобетонная забивная свая" data-mark="С90.35" data-length="9000" data-section="350" data-price="23800" data-stock="25">
               <td><a href="product-s90-35.html" aria-label="Фото сваи С90.35"><img src="assets/images/piles-350.jpg" alt="Иллюстрация сваи С90.35" loading="lazy" width="1200" height="900"></a></td>
@@ -119,38 +122,38 @@
               <td>2 760 кг</td>
               <td><span class="stock">В наличии, 25 шт.</span></td>
               <td><strong class="catalog-price">23 800 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-s90-35.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s90-35&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-s90-35.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s90-35&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="fbs-24-4-6" data-category="blocks" data-name="Фундаментный блок" data-dimensions="2 380 × 400 × 580 мм" data-mark="ФБС 24.4.6" data-length="" data-section="" data-price="8200" data-stock="30">
               <td><a href="product-fbs-24-4-6.html" aria-label="Фото изделия ФБС 24.4.6"><img src="assets/images/blocks.jpg" alt="Иллюстрация изделия ФБС 24.4.6" loading="lazy" width="1200" height="900"></a></td>
               <td><a class="catalog-mark" href="product-fbs-24-4-6.html">ФБС 24.4.6</a><small>Фундаментный блок</small></td>
               <td>2 380 × 400 × 580 мм</td><td>1 300 кг</td><td><span class="stock">В наличии, 30 шт.</span></td>
               <td><strong class="catalog-price">8 200 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-fbs-24-4-6.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=fbs-24-4-6&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-fbs-24-4-6.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=fbs-24-4-6&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="2p30-18-30" data-category="slabs" data-name="Дорожная плита" data-dimensions="3 000 × 1 750 × 170 мм" data-mark="2П30.18.30" data-length="" data-section="" data-price="18000" data-stock="20">
               <td><a href="product-2p30-18-30.html" aria-label="Фото изделия 2П30.18.30"><img src="assets/images/slabs.jpg" alt="Иллюстрация изделия 2П30.18.30" loading="lazy" width="1200" height="900"></a></td>
               <td><a class="catalog-mark" href="product-2p30-18-30.html">2П30.18.30</a><small>Дорожная плита</small></td>
               <td>3 000 × 1 750 × 170 мм</td><td>2 200 кг</td><td><span class="stock">В наличии, 20 шт.</span></td>
               <td><strong class="catalog-price">18 000 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-2p30-18-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=2p30-18-30&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-2p30-18-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=2p30-18-30&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="ks10-9" data-category="rings" data-name="Кольцо колодезное" data-dimensions="Ø 1 000 × 890 мм" data-mark="КС 10.9" data-length="" data-section="" data-price="4200" data-stock="35">
               <td><a href="product-ks10-9.html" aria-label="Фото изделия КС 10.9"><img src="assets/images/rings.jpg" alt="Иллюстрация изделия КС 10.9" loading="lazy" width="1200" height="900"></a></td>
               <td><a class="catalog-mark" href="product-ks10-9.html">КС 10.9</a><small>Кольцо колодезное</small></td>
               <td>Ø 1 000 × 890 мм</td><td>600 кг</td><td><span class="stock">В наличии, 35 шт.</span></td>
               <td><strong class="catalog-price">4 200 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-ks10-9.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=ks10-9&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-ks10-9.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=ks10-9&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
             <tr data-catalog-product="lk-300" data-category="trays" data-name="Лоток железобетонный" data-dimensions="3 000 × 900 × 600 мм" data-mark="ЛК-300" data-length="" data-section="" data-price="13500" data-stock="0">
               <td><a href="product-lk-300.html" aria-label="Фото изделия ЛК-300"><img src="assets/images/trays.jpg" alt="Иллюстрация изделия ЛК-300" loading="lazy" width="1200" height="900"></a></td>
               <td><a class="catalog-mark" href="product-lk-300.html">ЛК-300</a><small>Лоток железобетонный</small></td>
               <td>3 000 × 900 × 600 мм</td><td>1 000 кг</td><td><span class="stock stock--order">Под заказ</span></td>
               <td><strong class="catalog-price">13 500 ₽</strong><small>за шт.</small></td>
-              <td><a class="button button--primary button--compact" href="product-lk-300.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=lk-300&amp;quantity=1#request">Запросить расчёт</a></td>
+              <td><a class="link-arrow catalog-more" href="product-lk-300.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=lk-300&amp;quantity=1#request">Запросить расчёт</a></td>
             </tr>
-            <tr data-catalog-product="bed-3000-900" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 900 × 200 мм" data-mark="Грядка бетонная 3000 × 900 × 200 мм" data-length="" data-section="" data-price="5000" data-stock="-1"><td><a href="product-bed-3000-900.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a></td><td><a class="catalog-mark" href="product-bed-3000-900.html">Грядка бетонная 3000 × 900 × 200 мм</a><small>Арматура 8 мм, толщина 60 мм</small></td><td>3 000 × 900 × 200 мм</td><td>Уточняется</td><td>Наличие уточняется</td><td><strong class="catalog-price">5 000 ₽</strong><small>за шт.</small></td><td><a class="button button--primary button--compact" href="product-bed-3000-900.html">Подробнее →</a><a class="catalog-request" href="contacts.html?product=bed-3000-900&amp;quantity=1#request">Запросить расчёт</a></td></tr>
-            <tr data-catalog-product="bed-3000-700" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 700 × 200 мм" data-mark="Грядка бетонная 3000 × 700 × 200 мм" data-length="" data-section="" data-price="5000" data-stock="-1"><td><a href="product-bed-3000-700.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a></td><td><a class="catalog-mark" href="product-bed-3000-700.html">Грядка бетонная 3000 × 700 × 200 мм</a><small>Арматура 8 мм, толщина 60 мм</small></td><td>3 000 × 700 × 200 мм</td><td>Уточняется</td><td>Наличие уточняется</td><td><strong class="catalog-price">5 000 ₽</strong><small>за шт.</small></td><td><a class="button button--primary button--compact" href="product-bed-3000-700.html">Подробнее →</a><a class="catalog-request" href="contacts.html?product=bed-3000-700&amp;quantity=1#request">Запросить расчёт</a></td></tr>
+            <tr data-catalog-product="bed-3000-900" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 900 × 200 мм" data-mark="Грядка бетонная ГБ1" data-length="" data-section="" data-price="5000" data-stock="-1"><td><a href="product-bed-3000-900.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a></td><td><a class="catalog-mark" href="product-bed-3000-900.html">Грядка бетонная ГБ1</a><small>Арматура 8 мм, толщина 60 мм</small></td><td>3 000 × 900 × 200 мм</td><td>Уточняется</td><td>Наличие уточняется</td><td><strong class="catalog-price">5 000 ₽</strong><small>за шт.</small></td><td><a class="link-arrow catalog-more" href="product-bed-3000-900.html">Подробнее →</a><a class="catalog-request" href="contacts.html?product=bed-3000-900&amp;quantity=1#request">Запросить расчёт</a></td></tr>
+            <tr data-catalog-product="bed-3000-700" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 700 × 200 мм" data-mark="Грядка бетонная ГБ2" data-length="" data-section="" data-price="5000" data-stock="-1"><td><a href="product-bed-3000-700.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a></td><td><a class="catalog-mark" href="product-bed-3000-700.html">Грядка бетонная ГБ2</a><small>Арматура 8 мм, толщина 60 мм</small></td><td>3 000 × 700 × 200 мм</td><td>Уточняется</td><td>Наличие уточняется</td><td><strong class="catalog-price">5 000 ₽</strong><small>за шт.</small></td><td><a class="link-arrow catalog-more" href="product-bed-3000-700.html">Подробнее →</a><a class="catalog-request" href="contacts.html?product=bed-3000-700&amp;quantity=1#request">Запросить расчёт</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -251,8 +254,8 @@
               <a class="link-arrow product-card__link" href="product-lk-300.html" aria-label="Подробнее об изделии ЛК-300">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="product-card" data-catalog-product="bed-3000-900" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 900 × 200 мм" data-mark="Грядка бетонная 3000 × 900 × 200 мм" data-length="" data-section="" data-price="5000" data-stock="-1"><a class="product-card__visual" href="product-bed-3000-900.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a><div class="product-card__body"><h3 class="product-card__title"><a href="product-bed-3000-900.html">Грядка бетонная 3000 × 900 × 200 мм</a></h3><p class="product-card__type">Армированная бетонная грядка</p><dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 900 × 200 мм</dd></div><div><dt>Толщина</dt><dd>60 мм</dd></div><div><dt>Арматура</dt><dd>8 мм</dd></div></dl><p>Наличие уточняется</p><p class="product-card__price">5 000 ₽ <small>/ шт.</small></p><a class="link-arrow product-card__link" href="product-bed-3000-900.html">Подробнее →</a></div></article>
-          <article class="product-card" data-catalog-product="bed-3000-700" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 700 × 200 мм" data-mark="Грядка бетонная 3000 × 700 × 200 мм" data-length="" data-section="" data-price="5000" data-stock="-1"><a class="product-card__visual" href="product-bed-3000-700.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a><div class="product-card__body"><h3 class="product-card__title"><a href="product-bed-3000-700.html">Грядка бетонная 3000 × 700 × 200 мм</a></h3><p class="product-card__type">Армированная бетонная грядка</p><dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 700 × 200 мм</dd></div><div><dt>Толщина</dt><dd>60 мм</dd></div><div><dt>Арматура</dt><dd>8 мм</dd></div></dl><p>Наличие уточняется</p><p class="product-card__price">5 000 ₽ <small>/ шт.</small></p><a class="link-arrow product-card__link" href="product-bed-3000-700.html">Подробнее →</a></div></article>
+          <article class="product-card" data-catalog-product="bed-3000-900" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 900 × 200 мм" data-mark="Грядка бетонная ГБ1" data-length="" data-section="" data-price="5000" data-stock="-1"><a class="product-card__visual" href="product-bed-3000-900.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a><div class="product-card__body"><h3 class="product-card__title"><a href="product-bed-3000-900.html">Грядка бетонная ГБ1</a></h3><p class="product-card__type">Армированная бетонная грядка</p><dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 900 × 200 мм</dd></div><div><dt>Толщина</dt><dd>60 мм</dd></div><div><dt>Арматура</dt><dd>8 мм</dd></div></dl><p>Наличие уточняется</p><p class="product-card__price">5 000 ₽ <small>/ шт.</small></p><a class="link-arrow product-card__link" href="product-bed-3000-900.html">Подробнее →</a></div></article>
+          <article class="product-card" data-catalog-product="bed-3000-700" data-category="beds" data-name="Грядка бетонная" data-dimensions="3 000 × 700 × 200 мм" data-mark="Грядка бетонная ГБ2" data-length="" data-section="" data-price="5000" data-stock="-1"><a class="product-card__visual" href="product-bed-3000-700.html"><img src="assets/images/concrete-beds.jpg" alt="Иллюстрация бетонной грядки" loading="lazy" width="1200" height="900"></a><div class="product-card__body"><h3 class="product-card__title"><a href="product-bed-3000-700.html">Грядка бетонная ГБ2</a></h3><p class="product-card__type">Армированная бетонная грядка</p><dl class="product-card__specs product-card__specs--general"><div><dt>Размеры</dt><dd>3 000 × 700 × 200 мм</dd></div><div><dt>Толщина</dt><dd>60 мм</dd></div><div><dt>Арматура</dt><dd>8 мм</dd></div></dl><p>Наличие уточняется</p><p class="product-card__price">5 000 ₽ <small>/ шт.</small></p><a class="link-arrow product-card__link" href="product-bed-3000-700.html">Подробнее →</a></div></article>
         </div>
         <p class="empty-result" id="catalog-empty" hidden>По заданным параметрам ничего не найдено. Измените поиск или сбросьте фильтры.</p>
         <div class="detail-more"><a class="link-arrow" href="contacts.html">Контакты производителя <span class="arrow" aria-hidden="true">→</span></a></div>

@@ -104,6 +104,7 @@ class SiteTests(unittest.TestCase):
             with self.subTest(width=width):
                 name = f"product-bed-3000-{width}.html"
                 product = self.pages[name]
+                self.assertIn("Грядка бетонная ГБ1" if width == 900 else "Грядка бетонная ГБ2", product.source)
                 for text in (f"3 000 × {width} × 200 мм", "5 000 ₽", "60 мм", "8 мм", "Наличие уточняется"):
                     self.assertIn(text, product.source)
                 self.assertIn(name, self.pages["catalog.html"].links)
@@ -111,6 +112,7 @@ class SiteTests(unittest.TestCase):
 
     def test_catalogue_filter_controls_and_request(self):
         catalog = self.pages["catalog.html"]
+        self.assertNotIn(chr(92) + "n", catalog.source)
         for element in ("catalog-search", "catalog-length", "catalog-section", "catalog-stock", "catalog-sort", "catalog-reset", "catalog-count"):
             self.assertIn(element, catalog.ids)
         self.assertIn("request-preview", self.pages["contacts.html"].ids)

@@ -25,3 +25,17 @@
 .request-fields input[type="file"] { padding:8px; }
 .request-fields small { color:var(--muted); font-size:12px; font-weight:400; line-height:1.45; }
 @media(max-width:560px) { .product-line { grid-template-columns:minmax(0,1fr) 75px 36px; } }
+
+/* Единый стиль карточек, изображений и названий. */
+.detail-header { width:100%; max-width:none; background:var(--concrete); }
+.detail__copy h1 { color:var(--green); font-size:clamp(34.4px,4vw,54.4px); }
+.detail__image img { filter:grayscale(100%); }
+.document-card { border-top:4px solid var(--green); }
+.card-icon { width:30px; height:30px; display:block; margin-bottom:14px; color:var(--green); fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.product-request-link, .catalog-more { color:var(--green); font-weight:700; }
+.footer .brand { background:var(--white); padding:8px; color:var(--graphite); }
+.footer .brand__name span { color:var(--green); }
+.detail-variant { margin-bottom:8px; }
+.detail-variant { display:flex; gap:14px; }
+.detail-variant button { background:none; border:0; border-bottom:2px solid #bbb; padding:2px 0 3px; color:#777; font-size:14px; cursor:pointer; }
+.detail-variant button[aria-pressed="true"] { border-color:var(--green); color:var(--green); font-weight:800; }

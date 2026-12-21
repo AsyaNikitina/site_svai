@@ -13,34 +13,42 @@ document.querySelectorAll('[data-category-choice]').forEach(link => {
  const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
  icon.setAttribute('viewBox','0 0 24 24'); icon.setAttribute('aria-hidden','true'); icon.setAttribute('class','catalog-icon'); icon.innerHTML=drawings[link.dataset.categoryChoice]; link.prepend(icon);
 });
+// Единый выбор варианта в обеих формах каталога.
 document.querySelectorAll('.catalog-cards .product-card').forEach(card => {
+  const row=[...document.querySelectorAll('.catalog-table [data-catalog-product]')].find(item=>item.dataset.catalogProduct===card.dataset.catalogProduct);
+  const prices=window.catalogPrices[card.dataset.catalogProduct];
+  if (!row || !prices) return;
   const price=card.querySelector('.product-card__price');
   const action=card.querySelector('.product-card__link');
   const priceBox=document.createElement('div'); priceBox.className='preview-price';
-  const choice=document.createElement('div'); choice.className='preview-choice'; choice.setAttribute('role','group'); choice.setAttribute('aria-label',`Вариант изделия ${card.dataset.mark}`);
-  const prices=window.catalogPrices[card.dataset.catalogProduct];
-  if (!prices) return;
+  const choices=[];
   const format=new Intl.NumberFormat('ru-RU');
-  ['ГОСТ','ТУ'].forEach((label,i) => {
-    const button=document.createElement('button'); button.type='button'; button.textContent=label; button.setAttribute('aria-pressed',String(i===0));
-    button.addEventListener('click',() => {
-      choice.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
-      const variant = i ? 'tu' : 'gost';
-      const selectedPrice = prices[variant];
-      price.innerHTML=`${format.format(selectedPrice)} ₽ <small>/ шт.</small>`;
-      card.dataset.price = String(selectedPrice);
-      const row=document.querySelector(`.catalog-table [data-catalog-product="${card.dataset.catalogProduct}"]`);
-      if (row) { row.dataset.price=String(selectedPrice); row.querySelector('.catalog-price').textContent=`${format.format(selectedPrice)} ₽`; }
-      const details=new URL(action.href); details.searchParams.set('variant',variant); action.href=details.href;
-      const picture=new URL(card.querySelector('.product-card__visual').href); picture.searchParams.set('variant',variant); card.querySelector('.product-card__visual').href=picture.href;
-      const title=new URL(card.querySelector('.product-card__title a').href); title.searchParams.set('variant',variant); card.querySelector('.product-card__title a').href=title.href;
-      if (row) row.querySelectorAll('a').forEach(link => { const url=new URL(link.href); url.searchParams.set('variant',variant); link.href=url.href; });
-      document.querySelector('#catalog-sort').dispatchEvent(new Event('change'));
-    }); choice.append(button);
-  });
-  priceBox.append(choice,price,action); card.querySelector('.product-card__body').append(priceBox);
+  function group() {
+    const element=document.createElement('div'); element.className='preview-choice';
+    element.setAttribute('role','group'); element.setAttribute('aria-label','Вариант изделия ' + card.dataset.mark);
+    ['gost','tu'].forEach(variant=>{
+      const button=document.createElement('button');
+      button.type='button'; button.dataset.variant=variant; button.textContent=variant==='gost'?'ГОСТ':'ТУ';
+      button.setAttribute('aria-pressed',String(variant==='gost'));
+      button.addEventListener('click',()=>selectVariant(variant));
+      element.append(button);
+    });
+    choices.push(element); return element;
+  }
+  function selectVariant(variant) {
+    const selected=prices[variant];
+    choices.forEach(el=>el.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.variant===variant))));
+    price.innerHTML=format.format(selected) + ' ₽ <small>/ шт.</small>';
+    row.querySelector('.catalog-price').textContent=format.format(selected) + ' ₽';
+    row.dataset.price=card.dataset.price=String(selected);
+    [action,card.querySelector('.product-card__visual'),card.querySelector('.product-card__title a'),...row.querySelectorAll('a')].forEach(link=>{
+      const url=new URL(link.href); url.searchParams.set('variant',variant); link.href=url.href;
+    });
+    document.querySelector('#catalog-sort').dispatchEvent(new Event('change'));
+  }
+  priceBox.append(group(),price,action); card.querySelector('.product-card__body').append(priceBox);
+  row.querySelector('.catalog-price').before(group());
 });
-
 
 // Добавляем в крупные карточки массу из соответствующей строки таблицы.
 document.querySelectorAll('.catalog-cards .product-card').forEach(card=>{

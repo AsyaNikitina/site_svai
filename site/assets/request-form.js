@@ -24,7 +24,7 @@ form.querySelectorAll('[name="customerType"]').forEach(radio=>radio.addEventList
 }));
 form.addEventListener('submit',event=>{
  event.preventDefault();
- const positions=[...lines.children].map(line=>{const choice=line.querySelector('.request-product');const variant = lines.children[0] === line && params.get('variant') === 'tu' ? ' (ТУ)' : lines.children[0] === line && params.get('variant') === 'gost' ? ' (ГОСТ)' : ''; return choice.value?`${choice.selectedOptions[0].textContent}${variant}, ${line.querySelector('.request-quantity').value} шт.`:null;}).filter(Boolean);
+ const positions=[...lines.children].map(line=>{const choice=line.querySelector('.request-product');const variant = lines.children[0] === line && choice.value === params.get('product') && params.get('variant') === 'tu' ? ' (ТУ)' : lines.children[0] === line && choice.value === params.get('product') && params.get('variant') === 'gost' ? ' (ГОСТ)' : ''; return choice.value?`${choice.selectedOptions[0].textContent}${variant}, ${line.querySelector('.request-quantity').value} шт.`:null;}).filter(Boolean);
  const services=[...form.querySelectorAll('[name="services"]:checked')].map(item=>item.parentElement.textContent.trim());
  const file=document.querySelector('#request-file').files.length?'Файл выбран для демонстрации.':'Файл не выбран.';
  const result=document.querySelector('#request-result');

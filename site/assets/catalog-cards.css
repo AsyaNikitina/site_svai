@@ -57,3 +57,20 @@
 .catalog-cards .product-card__link { justify-content:space-between; padding:10px 12px; margin-top:4px; }
 @media(max-width:1020px) { .catalog-content .catalog-cards { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:560px) { .catalog-content .catalog-cards { grid-template-columns:minmax(0,1fr); } }
+
+/* Активные фильтры и компактный каталог на телефоне. */
+.catalog-cards .product-card__title { font-size:19.2px; }
+.catalog-cards .product-card__link { background:transparent; color:var(--green); padding:8px 0; border-top:1px solid var(--line); }
+.catalog-filters :is(input, select):focus { outline:2px solid var(--green); outline-offset:1px; border-color:var(--green); }
+.catalog-filters :is(input, select).is-active { border-color:var(--green); background:#e6efe9; }
+.catalog-table .preview-choice { margin-bottom:6px; }
+.js .catalog-section-toggle, .js .catalog-filter-toggle { display:none; }
+@media(max-width:700px) {
+  .js .catalog-section-toggle, .js .catalog-filter-toggle { display:flex; width:100%; justify-content:space-between; align-items:center; background:var(--white); border:1px solid var(--green); color:var(--green); padding:9px 12px; font-weight:700; text-align:left; }
+  .js .catalog-sidebar h2 { display:none; }
+  .js .catalog-sidebar .category-nav:not(.is-open), .js .catalog-filters:not(.is-open) { display:none; }
+  .js .catalog-sidebar .category-nav.is-open { margin-top:10px; }
+  .js .catalog-filters.is-open { margin-top:12px; }
+  .catalog-sidebar { padding:10px; }
+  .catalog-content .catalog-tools { padding:10px; }
+}

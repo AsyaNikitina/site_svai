@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/header-layout.css">
   <link rel="stylesheet" href="assets/section-layout.css">
+  <script src="assets/company.js" defer></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/callback.js" defer></script>
   <script src="assets/request-form.js" defer></script>
@@ -24,8 +25,8 @@
       </button>
       <div class="header-contacts" aria-label="Контактная информация">
           <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
-          <span><span aria-hidden="true">✉</span> info@garantsvai.example (пример)</span>
-          <span><span aria-hidden="true">☎</span> +7 (812) 000-00-00 (пример)</span>
+          <span><span aria-hidden="true">✉</span> <span data-company-email>Уточняется</span></span>
+          <span><span aria-hidden="true">☎</span> <span data-company-phone>Уточняется</span></span>
         </div>
         <div class="header-messengers" aria-label="Мессенджеры">
           <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
@@ -38,7 +39,7 @@
           <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
-          <a href="calculator.html">Калькулятор свай</a>
+          <a href="calculator.html">Калькулятор</a>
           <a href="contacts.html" aria-current="page">Контакты</a>
       </nav>
       <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>
@@ -59,8 +60,8 @@
           <dl class="contact-list">
             <div><dt>Город</dt><dd>Санкт-Петербург</dd></div>
             <div><dt>Адрес производства</dt><dd>Уточняется</dd></div>
-            <div><dt>Телефон отдела продаж</dt><dd>Уточняется</dd></div>
-            <div><dt>Электронная почта</dt><dd>Уточняется</dd></div>
+            <div><dt>Телефон отдела продаж</dt><dd data-company-phone>Уточняется</dd></div>
+            <div><dt>Электронная почта</dt><dd data-company-email>Уточняется</dd></div>
             <div><dt>Режим работы</dt><dd>Уточняется</dd></div>
           </dl>
           <p class="subdued-note detail-more">Контакты будут опубликованы после подтверждения владельцами компании.</p>
@@ -93,7 +94,7 @@
                     <option value="s80-30">С80.30</option>
                     <option value="s100-30">С100.30</option>
                     <option value="s90-35">С90.35</option></optgroup>
-                    <optgroup label="Бетонные грядки"><option value="bed-3000-900">Грядка бетонная 3000 × 900 × 200 мм</option><option value="bed-3000-700">Грядка бетонная 3000 × 700 × 200 мм</option></optgroup>
+                    <optgroup label="Бетонные грядки"><option value="bed-3000-900">Грядка бетонная ГБ1</option><option value="bed-3000-700">Грядка бетонная ГБ2</option></optgroup>
                     <optgroup label="Другие ЖБИ"><option value="fbs-24-4-6">ФБС 24.4.6</option><option value="2p30-18-30">2П30.18.30</option><option value="ks10-9">КС 10.9</option><option value="lk-300">ЛК-300</option></optgroup>
                   </select></label><label>Количество, шт.<input class="request-quantity" name="quantity[]" type="number" min="1" step="1" value="1" required></label><button type="button" class="remove-product" aria-label="Убрать изделие">×</button></div></template>
         </form>

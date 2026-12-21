@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <link rel="stylesheet" href="assets/header-layout.css">
   <link rel="stylesheet" href="assets/section-layout.css">
+  <script src="assets/company.js" defer></script>
   <script src="assets/site.js" defer></script>
   <script src="assets/callback.js" defer></script>
 </head>
@@ -23,8 +24,8 @@
       </button>
       <div class="header-contacts" aria-label="Контактная информация">
           <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
-          <span><span aria-hidden="true">✉</span> info@garantsvai.example (пример)</span>
-          <span><span aria-hidden="true">☎</span> +7 (812) 000-00-00 (пример)</span>
+          <span><span aria-hidden="true">✉</span> <span data-company-email>Уточняется</span></span>
+          <span><span aria-hidden="true">☎</span> <span data-company-phone>Уточняется</span></span>
         </div>
         <div class="header-messengers" aria-label="Мессенджеры">
           <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
@@ -37,7 +38,7 @@
           <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html" aria-current="page">Документы</a>
-          <a href="calculator.html">Калькулятор свай</a>
+          <a href="calculator.html">Калькулятор</a>
           <a href="contacts.html">Контакты</a>
       </nav>
       <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>

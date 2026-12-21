@@ -75,6 +75,25 @@ if (catalogTools) {
   const categoryLinks = Array.from(document.querySelectorAll("[data-category-choice]"));
   const categoryQuery = new URLSearchParams(location.search).get("category");
   const category = categoryLinks.some(link => link.dataset.categoryChoice === categoryQuery) ? categoryQuery : "all";
+  const categoryToggle = document.querySelector(".catalog-section-toggle");
+  const filterToggle = document.querySelector(".catalog-filter-toggle");
+  const categories = document.querySelector("#catalog-categories");
+  const filters = document.querySelector("#catalog-filters");
+  const activeCategory = categoryLinks.find(link => link.dataset.categoryChoice === category);
+  categoryToggle.firstChild.textContent = "Раздел: " + activeCategory.textContent.trim() + " ";
+  [[categoryToggle, categories], [filterToggle, filters]].forEach(([button, panel]) => {
+    button.addEventListener("click", () => {
+      const open = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(open));
+      panel.classList.toggle("is-open", open);
+    });
+  });
+  [search, length, section, stock, sort].forEach(control => {
+    const highlight = () => control.classList.toggle("is-active", Boolean(control.value && control.value !== "default"));
+    control.addEventListener("input", highlight);
+    control.addEventListener("change", highlight);
+  });
+
   let selectedView = "cards";
 
   function matches(product) {
@@ -129,6 +148,7 @@ if (catalogTools) {
   document.querySelector("#catalog-reset").addEventListener("click", () => {
     [search, length, section, stock].forEach(control => { control.value = ""; });
     sort.value = "default";
+    [search, length, section, stock, sort].forEach(control => control.classList.remove("is-active"));
     renderCatalog();
     search.focus();
   });
@@ -146,14 +166,28 @@ if (quantityPanel) {
   const requestedVariant = new URLSearchParams(location.search).get("variant");
   const productId = requestUrl.searchParams.get("product");
   const productPrices = window.catalogPrices && window.catalogPrices[productId];
-  const variant = requestedVariant === "tu" ? "tu" : "gost";
-  const unitPrice = productPrices ? productPrices[variant] : Number(quantityPanel.dataset.unitPrice);
-  if (productPrices && requestedVariant) {
-    document.querySelector(".detail__price").innerHTML = `${formatRubles.format(unitPrice)} ₽ <small>/ шт.</small>`;
-    const note = document.createElement("p");
-    note.className = "subdued-note";
-    note.textContent = `Условный вариант: ${variant === "tu" ? "ТУ" : "ГОСТ"}.`;
-    quantityPanel.before(note);
+  let variant = requestedVariant === "tu" ? "tu" : "gost";
+  let unitPrice = productPrices ? productPrices[variant] : Number(quantityPanel.dataset.unitPrice);
+  if (productPrices) {
+    const choice = document.createElement("div");
+    choice.className = "preview-choice detail-variant";
+    choice.setAttribute("role", "group");
+    choice.setAttribute("aria-label", "Вариант изделия");
+    ["gost", "tu"].forEach(value => {
+      const button = document.createElement("button");
+      button.type = "button"; button.dataset.variant = value; button.textContent = value === "gost" ? "ГОСТ" : "ТУ";
+      button.setAttribute("aria-pressed", String(value === variant));
+      button.addEventListener("click", () => {
+        variant = value; unitPrice = productPrices[value];
+        choice.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item.dataset.variant === variant)));
+        document.querySelector(".detail__price").innerHTML = formatRubles.format(unitPrice) + " ₽ <small>/ шт.</small>";
+        requestUrl.searchParams.set("variant", variant);
+        updateQuantity();
+      });
+      choice.append(button);
+    });
+    document.querySelector(".detail__price").before(choice);
+    document.querySelector(".detail__price").innerHTML = formatRubles.format(unitPrice) + " ₽ <small>/ шт.</small>";
     requestUrl.searchParams.set("variant", variant);
   }
 

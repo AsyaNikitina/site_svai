@@ -171,13 +171,37 @@ try {
     await openPage('catalog.html?category=beds');
     assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), 'Найдено: 2');
     assert(await evaluate(`!document.querySelector('[data-catalog-view="cards"]').hidden`));
+    if (width <= 700) {
+      const compact = await evaluate(`(() => {
+        const sections=document.querySelector('.catalog-section-toggle');
+        const filters=document.querySelector('.catalog-filter-toggle');
+        const initial = getComputedStyle(document.querySelector('#catalog-categories')).display === 'none' &&
+          getComputedStyle(document.querySelector('#catalog-filters')).display === 'none';
+        sections.click(); filters.click();
+        return initial && sections.getAttribute('aria-expanded')==='true' &&
+          filters.getAttribute('aria-expanded')==='true' &&
+          getComputedStyle(document.querySelector('#catalog-categories')).display !== 'none' &&
+          getComputedStyle(document.querySelector('#catalog-filters')).display !== 'none';
+      })()`);
+      assert(compact, 'Мобильные разделы или фильтры не раскрылись');
+    }
+
     if (width > 700) {
       assert(await evaluate('document.querySelector(".catalog-sidebar").getBoundingClientRect().right < document.querySelector(".catalog-content").getBoundingClientRect().left'));
     }
 
     await click('.catalog-table a.catalog-mark[href="product-bed-3000-700.html"]', 'product-bed-3000-700.html');
-    await click('[data-product-request]', 'contacts.html?product=bed-3000-700&quantity=1#request');
+    await click('[data-product-request]', 'contacts.html?product=bed-3000-700&quantity=1&variant=gost#request');
     assert.equal(await evaluate('document.querySelector("#request-product").value'), 'bed-3000-700');
+    const contactMatches = await evaluate(`(() => ({
+      headerEmail:document.querySelector('.header [data-company-email]').textContent,
+      contactEmail:document.querySelector('.contact-list [data-company-email]').textContent,
+      headerPhone:document.querySelector('.header [data-company-phone]').textContent,
+      contactPhone:document.querySelector('.contact-list [data-company-phone]').textContent
+    }))()`);
+    assert.equal(contactMatches.headerEmail,contactMatches.contactEmail);
+    assert.equal(contactMatches.headerPhone,contactMatches.contactPhone);
+
     await openPage("catalog.html?category=piles");
     const views = await evaluate(`(() => {
       const card=document.querySelector('[data-catalog-view="cards"] [data-catalog-product="s60-30"]');
@@ -189,6 +213,17 @@ try {
       return {mass:mass && mass.nextElementSibling.textContent.trim(),tableColor,buttonColor,style:getComputedStyle(card).display};
     })()`);
     assert.deepEqual(views,{mass:"1 350 кг",tableColor:"rgb(59, 98, 80)",buttonColor:"rgb(59, 98, 80)",style:"flex"});
+    const tableVariant = await evaluate(`(() => {
+      const row=document.querySelector('.catalog-table [data-catalog-product="s60-30"]');
+      row.querySelector('[data-variant="tu"]').click();
+      const card=document.querySelector('.catalog-cards [data-catalog-product="s60-30"]');
+      const result={table:row.querySelector('.catalog-price').textContent.replace(/\\s/g,''),
+        card:card.querySelector('.product-card__price').textContent.replace(/\\s/g,''),
+        pressed:card.querySelector('[data-variant="tu"]').getAttribute('aria-pressed')};
+      row.querySelector('[data-variant="gost"]').click(); return result;
+    })()`);
+    assert.deepEqual(tableVariant,{table:'10350₽',card:'10350₽/шт.',pressed:'true'});
+
 
     const variantPrice = await evaluate(`(() => {
       const card=document.querySelector('[data-catalog-view="cards"] [data-catalog-product="s60-30"]');
@@ -198,6 +233,16 @@ try {
     assert.deepEqual(variantPrice, {price:'10350₽/шт.',pressed:'true'});
     await click('[data-catalog-view="cards"] [data-catalog-product="s60-30"] .product-card__link', 'product-s60-30.html?variant=tu');
     assert.equal(await evaluate('document.querySelector("#product-total").textContent.replace(/\\s/g, "")'), '10350₽');
+    const detailSwitch = await evaluate(`(() => {
+      const panel=document.querySelector('.detail-variant');
+      const tuPressed=panel.querySelector('[data-variant="tu"]').getAttribute('aria-pressed');
+      panel.querySelector('[data-variant="gost"]').click();
+      const gost=document.querySelector('#product-total').textContent.replace(/\\s/g,'');
+      panel.querySelector('[data-variant="tu"]').click();
+      return {tuPressed,gost,tu:document.querySelector('#product-total').textContent.replace(/\\s/g,'')};
+    })()`);
+    assert.deepEqual(detailSwitch,{tuPressed:'true',gost:'11500₽',tu:'10350₽'});
+
     await click('[data-product-request]', 'contacts.html?product=s60-30&quantity=1&variant=tu#request');
     await evaluate('document.querySelector("#request-preview").requestSubmit()');
     assert((await evaluate('document.querySelector("#request-result").textContent')).includes('С60.30 (ТУ)'));
@@ -247,7 +292,7 @@ try {
       document.querySelector('[data-view-choice="table"]').click();
       return [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
     })()`);
-    assert.deepEqual(resetResult, ["С90.35", "С100.30", "2П30.18.30", "С80.30", "ЛК-300", "С60.30", "ФБС 24.4.6", "Грядка бетонная 3000 × 900 × 200 мм", "Грядка бетонная 3000 × 700 × 200 мм", "КС 10.9"]);
+    assert.deepEqual(resetResult, ["С90.35", "С100.30", "2П30.18.30", "С80.30", "ЛК-300", "С60.30", "ФБС 24.4.6", "Грядка бетонная ГБ1", "Грядка бетонная ГБ2", "КС 10.9"]);
     await click('.catalog-table a.catalog-mark[href="product-s90-35.html"]', "product-s90-35.html");
     const quantity = await evaluate(`(() => {
       document.querySelector('[data-quantity-step="1"]').click();
@@ -255,7 +300,7 @@ try {
         total: document.querySelector("#product-total").textContent.replace(/\\s/g, "") };
     })()`);
     assert.deepEqual(quantity, {value: "2", total: "47600₽"});
-    await click('[data-product-request]', "contacts.html?product=s90-35&quantity=2#request");
+    await click('[data-product-request]', "contacts.html?product=s90-35&quantity=2&variant=gost#request");
     const requestData = await evaluate(`(() => {
       document.querySelector("#request-preview").requestSubmit();
       return { product: document.querySelector("#request-product").value,
@@ -281,7 +326,7 @@ try {
     assert(multipleRequest.file);
     assert.equal(requestData.product, "s90-35");
     assert.equal(requestData.quantity, "2");
-    assert(requestData.result.includes("С90.35, 2 шт."));
+    assert(requestData.result.includes("С90.35 (ГОСТ), 2 шт."));
     if (width === 1440 || width === 390) await screenshot(`${width}-request.png`);
     await click('.header .brand', "index.html");
     await evaluate(`(() => {
