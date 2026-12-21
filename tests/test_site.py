@@ -9,7 +9,7 @@ import unittest
 SITE = Path(__file__).resolve().parents[1] / "site"
 PAGES = {
     "index.html", "catalog.html", "production.html", "documents.html",
-    "contacts.html", "product-s60-30.html", "product-s80-30.html",
+    "contacts.html", "delivery.html", "product-s60-30.html", "product-s80-30.html",
     "product-s100-30.html", "product-s90-35.html",
 }
 PRODUCTS = {
@@ -91,8 +91,16 @@ class SiteTests(unittest.TestCase):
             product = self.pages[name]
             for text in (mark, price, length, section):
                 self.assertIn(text, product.source)
-            self.assertIn("contacts.html", product.links)
+            self.assertTrue(any(urlsplit(link).path == "contacts.html" for link in product.links))
             self.assertIn("catalog.html", product.links)
+            self.assertIn("delivery.html", product.links)
+
+    def test_catalogue_filter_controls_and_request(self):
+        catalog = self.pages["catalog.html"]
+        for element in ("catalog-search", "catalog-length", "catalog-section", "catalog-stock", "catalog-sort", "catalog-reset", "catalog-count"):
+            self.assertIn(element, catalog.ids)
+        self.assertIn("request-preview", self.pages["contacts.html"].ids)
+        self.assertIn("request-result", self.pages["contacts.html"].ids)
 
 
 if __name__ == "__main__":

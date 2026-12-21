@@ -24,9 +24,15 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Найти сваю по марке или размеру</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
+        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
       <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html" aria-current="page">Каталог</a>
+          <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
           <a href="contacts.html">Контакты</a>
@@ -44,9 +50,66 @@
     </section>
     <section class="section section--tight" aria-label="Сваи в каталоге">
       <div class="container">
-        <p class="demo-note">4 демонстрационные марки. Цены, наличие, изображения и характеристики приведены для примера.</p>
-        <div class="product-grid">
-          <article class="product-card">
+        <p class="demo-note">Марки, цены, наличие, изображения и характеристики приведены для примера.</p>
+        <div class="catalog-tools js-only" data-catalog-tools>
+          <div class="catalog-filters">
+            <label>Поиск<input type="search" id="catalog-search" placeholder="Марка или размеры, например С80.30"></label>
+            <label>Длина<select id="catalog-length"><option value="">Все</option><option value="6000">6 м</option><option value="8000">8 м</option><option value="9000">9 м</option><option value="10000">10 м</option></select></label>
+            <label>Сечение<select id="catalog-section"><option value="">Все</option><option value="300">300 × 300 мм</option><option value="350">350 × 350 мм</option></select></label>
+            <label>Наличие<select id="catalog-stock"><option value="">Все</option><option value="available">В наличии</option><option value="order">Под заказ</option></select></label>
+            <label>Сортировка<select id="catalog-sort"><option value="default">По умолчанию</option><option value="price-asc">Цена по возрастанию</option><option value="price-desc">Цена по убыванию</option><option value="length">По длине</option></select></label>
+            <button class="filter-reset" type="button" id="catalog-reset">Сбросить</button>
+          </div>
+          <div class="catalog-toolbar">
+            <p id="catalog-count" aria-live="polite">Найдено: 4</p>
+            <div class="view-switch" role="group" aria-label="Вид каталога"><button type="button" data-view-choice="table" aria-pressed="true">Таблица</button><button type="button" data-view-choice="cards" aria-pressed="false">Карточки</button></div>
+          </div>
+        </div>
+        <div class="catalog-table-wrap" data-catalog-view="table" tabindex="0" aria-label="Таблица с ценами свай">
+          <table class="catalog-table">
+            <thead><tr><th scope="col">Фото</th><th scope="col">Марка</th><th scope="col">Размеры</th><th scope="col">Масса</th><th scope="col">Наличие</th><th scope="col">Цена</th><th scope="col">Действия</th></tr></thead>
+            <tbody>
+            <tr data-catalog-product="s60-30" data-mark="С60.30" data-length="6000" data-section="300" data-price="11500" data-stock="80">
+              <td><a href="product-s60-30.html" aria-label="Фото сваи С60.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С60.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s60-30.html">С60.30</a><small>Забивная свая</small></td>
+              <td>6 000 × 300 × 300 мм</td>
+              <td>1 350 кг</td>
+              <td><span class="stock">В наличии, 80 шт.</span></td>
+              <td><strong class="catalog-price">11 500 ₽</strong><small>за шт.</small></td>
+              <td><a class="button button--primary button--compact" href="product-s60-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s60-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="s80-30" data-mark="С80.30" data-length="8000" data-section="300" data-price="15200" data-stock="40">
+              <td><a href="product-s80-30.html" aria-label="Фото сваи С80.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С80.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s80-30.html">С80.30</a><small>Забивная свая</small></td>
+              <td>8 000 × 300 × 300 мм</td>
+              <td>1 800 кг</td>
+              <td><span class="stock">В наличии, 40 шт.</span></td>
+              <td><strong class="catalog-price">15 200 ₽</strong><small>за шт.</small></td>
+              <td><a class="button button--primary button--compact" href="product-s80-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s80-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="s100-30" data-mark="С100.30" data-length="10000" data-section="300" data-price="19000" data-stock="0">
+              <td><a href="product-s100-30.html" aria-label="Фото сваи С100.30"><img src="assets/images/piles-300.jpg" alt="Иллюстрация сваи С100.30" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s100-30.html">С100.30</a><small>Забивная свая</small></td>
+              <td>10 000 × 300 × 300 мм</td>
+              <td>2 250 кг</td>
+              <td><span class="stock stock--order">Под заказ</span></td>
+              <td><strong class="catalog-price">19 000 ₽</strong><small>за шт.</small></td>
+              <td><a class="button button--primary button--compact" href="product-s100-30.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s100-30&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            <tr data-catalog-product="s90-35" data-mark="С90.35" data-length="9000" data-section="350" data-price="23800" data-stock="25">
+              <td><a href="product-s90-35.html" aria-label="Фото сваи С90.35"><img src="assets/images/piles-350.jpg" alt="Иллюстрация сваи С90.35" loading="lazy" width="1200" height="900"></a></td>
+              <td><a class="catalog-mark" href="product-s90-35.html">С90.35</a><small>Забивная свая</small></td>
+              <td>9 000 × 350 × 350 мм</td>
+              <td>2 760 кг</td>
+              <td><span class="stock">В наличии, 25 шт.</span></td>
+              <td><strong class="catalog-price">23 800 ₽</strong><small>за шт.</small></td>
+              <td><a class="button button--primary button--compact" href="product-s90-35.html">Подробнее <span class="arrow" aria-hidden="true">→</span></a><a class="catalog-request" href="contacts.html?product=s90-35&amp;quantity=1#request">Запросить расчёт</a></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="product-grid catalog-cards" data-catalog-view="cards" hidden>
+          <article class="product-card" data-catalog-product="s60-30" data-mark="С60.30" data-length="6000" data-section="300" data-price="11500" data-stock="80">
             <a class="product-card__visual" href="product-s60-30.html" aria-label="Посмотреть сваю С60.30">
               <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
             </a>
@@ -62,7 +125,7 @@
               <a class="link-arrow product-card__link" href="product-s60-30.html" aria-label="Подробнее о свае С60.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-catalog-product="s80-30" data-mark="С80.30" data-length="8000" data-section="300" data-price="15200" data-stock="40">
             <a class="product-card__visual" href="product-s80-30.html" aria-label="Посмотреть сваю С80.30">
               <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
             </a>
@@ -78,7 +141,7 @@
               <a class="link-arrow product-card__link" href="product-s80-30.html" aria-label="Подробнее о свае С80.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-catalog-product="s100-30" data-mark="С100.30" data-length="10000" data-section="300" data-price="19000" data-stock="0">
             <a class="product-card__visual" href="product-s100-30.html" aria-label="Посмотреть сваю С100.30">
               <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
             </a>
@@ -94,7 +157,7 @@
               <a class="link-arrow product-card__link" href="product-s100-30.html" aria-label="Подробнее о свае С100.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
             </div>
           </article>
-          <article class="product-card">
+          <article class="product-card" data-catalog-product="s90-35" data-mark="С90.35" data-length="9000" data-section="350" data-price="23800" data-stock="25">
             <a class="product-card__visual" href="product-s90-35.html" aria-label="Посмотреть сваю С90.35">
               <img src="assets/images/piles-350.jpg" alt="Пример железобетонных свай сечением 350 × 350 мм" loading="lazy" width="1200" height="900">
             </a>
@@ -111,6 +174,7 @@
             </div>
           </article>
         </div>
+        <p class="empty-result" id="catalog-empty" hidden>По заданным параметрам ничего не найдено. Измените поиск или сбросьте фильтры.</p>
         <div class="detail-more"><a class="link-arrow" href="contacts.html">Контакты производителя <span class="arrow" aria-hidden="true">→</span></a></div>
       </div>
     </section>
@@ -126,6 +190,7 @@
           <p class="footer__title">Разделы сайта</p>
           <nav class="footer__links" aria-label="Разделы в подвале">
             <a href="catalog.html">Каталог</a>
+            <a href="delivery.html">Доставка и оплата</a>
             <a href="production.html">Производство</a>
             <a href="documents.html">Документы</a>
             <a href="contacts.html">Контакты</a>

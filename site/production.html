@@ -24,9 +24,15 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Найти сваю по марке или размеру</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
+        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
       <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
+          <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html" aria-current="page">Производство</a>
           <a href="documents.html">Документы</a>
           <a href="contacts.html">Контакты</a>
@@ -77,6 +83,7 @@
           <p class="footer__title">Разделы сайта</p>
           <nav class="footer__links" aria-label="Разделы в подвале">
             <a href="catalog.html">Каталог</a>
+            <a href="delivery.html">Доставка и оплата</a>
             <a href="production.html">Производство</a>
             <a href="documents.html">Документы</a>
             <a href="contacts.html">Контакты</a>

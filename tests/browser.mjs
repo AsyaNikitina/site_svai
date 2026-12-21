@@ -73,7 +73,7 @@ async function evaluate(expression) {
 }
 
 async function waitForPage(name) {
-  const url = pathToFileURL(join(site, name)).href;
+  const url = new URL(name, pathToFileURL(site).href).href;
   for (let attempt = 0; attempt < 60; attempt++) {
     try {
       if (await evaluate(`location.href === ${JSON.stringify(url)} && document.readyState === "complete"`)) return;
@@ -87,7 +87,7 @@ async function waitForPage(name) {
 
 async function openPage(name) {
   const response = await send("Page.navigate", {
-    url: pathToFileURL(join(site, name)).href,
+    url: new URL(name, pathToFileURL(site).href).href,
   }, session);
   assert(!response.errorText, response.errorText);
   await waitForPage(name);
@@ -165,10 +165,58 @@ try {
     } else {
       await click('.hero__actions a[href="catalog.html"]', "catalog.html");
     }
-    await click('.product-card__link[href="product-s90-35.html"]', "product-s90-35.html");
-    await click('.detail__copy a[href="contacts.html"]', "contacts.html");
+    const filterResult = await evaluate(`(() => {
+      const search = document.querySelector("#catalog-search");
+      search.value = "С 90.35";
+      search.dispatchEvent(new Event("input"));
+      const count = document.querySelector("#catalog-count").textContent;
+      const visible = [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
+      return { count, visible };
+    })()`);
+    assert.equal(filterResult.count, "Найдено: 1");
+    assert.deepEqual(filterResult.visible, ["С90.35"]);
+    const emptyResult = await evaluate(`(() => {
+      const section = document.querySelector("#catalog-section");
+      section.value = "300";
+      section.dispatchEvent(new Event("change"));
+      return document.querySelector("#catalog-empty").hidden === false;
+    })()`);
+    assert(emptyResult, "Не показано пустое состояние");
+    const resetResult = await evaluate(`(() => {
+      document.querySelector("#catalog-reset").click();
+      const sort = document.querySelector("#catalog-sort");
+      sort.value = "price-desc";
+      sort.dispatchEvent(new Event("change"));
+      document.querySelector('[data-view-choice="table"]').click();
+      return [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
+    })()`);
+    assert.deepEqual(resetResult, ["С90.35", "С100.30", "С80.30", "С60.30"]);
+    await click('.catalog-table a.catalog-mark[href="product-s90-35.html"]', "product-s90-35.html");
+    const quantity = await evaluate(`(() => {
+      document.querySelector('[data-quantity-step="1"]').click();
+      return { value: document.querySelector("#product-quantity").value,
+        total: document.querySelector("#product-total").textContent.replace(/\\s/g, "") };
+    })()`);
+    assert.deepEqual(quantity, {value: "2", total: "47600₽"});
+    await click('[data-product-request]', "contacts.html?product=s90-35&quantity=2#request");
+    const requestData = await evaluate(`(() => {
+      document.querySelector("#request-preview").requestSubmit();
+      return { product: document.querySelector("#request-product").value,
+        quantity: document.querySelector("#request-quantity").value,
+        result: document.querySelector("#request-result").textContent };
+    })()`);
+    assert.equal(requestData.product, "s90-35");
+    assert.equal(requestData.quantity, "2");
+    assert(requestData.result.includes("С90.35, 2 шт."));
+    if (width === 1440 || width === 390) await screenshot(`${width}-request.png`);
     await click('.header .brand', "index.html");
-    console.log(`${width}×${height}: проверены ${pages.length} страниц, изображения, меню и переходы.`);
+    await evaluate(`(() => {
+      document.querySelector("#site-search").value = "C80.30";
+      document.querySelector(".header-search").requestSubmit();
+    })()`);
+    await waitForPage("catalog.html?q=C80.30");
+    assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 1");
+    console.log(`${width}×${height}: проверены ${pages.length} страниц, меню, поиск, фильтры, сортировка, количество и предпросмотр заявки.`);
   }
 } finally {
   chrome.kill();

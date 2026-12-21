@@ -24,9 +24,15 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Найти сваю по марке или размеру</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
+        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
       <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html" aria-current="location">Каталог</a>
+          <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
           <a href="contacts.html">Контакты</a>
@@ -49,7 +55,12 @@
         <p class="detail__price">11 500 ₽ <small>/ шт.</small></p>
         <p class="stock">В наличии, 80 шт.</p>
         <p class="demo-note">Цена, наличие и характеристики приведены для примера.</p>
-        <div class="actions"><a class="button button--primary" href="contacts.html">Контакты производителя <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--outline" href="catalog.html">К каталогу <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="quantity-panel js-only" data-quantity-panel data-unit-price="11500">
+          <div><label for="product-quantity">Количество, шт.</label><div class="quantity-control"><button type="button" data-quantity-step="-1" aria-label="Уменьшить количество">−</button><input id="product-quantity" type="number" min="1" step="1" value="1" inputmode="numeric" required><button type="button" data-quantity-step="1" aria-label="Увеличить количество">+</button></div></div>
+          <div class="quantity-total"><span>Стоимость товаров</span><output id="product-total" aria-live="polite">11 500 ₽</output></div>
+        </div>
+        <div class="actions"><a class="button button--primary" href="contacts.html?product=s60-30&amp;quantity=1#request" data-product-request>Запросить расчёт <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--outline" href="catalog.html">К каталогу <span class="arrow" aria-hidden="true">→</span></a></div>
+        <p class="subdued-note detail-more"><a class="link-arrow" href="delivery.html">Условия доставки и оплаты <span class="arrow" aria-hidden="true">→</span></a></p>
       </div>
     </section>
     <section class="section section--white section--tight" aria-labelledby="specifications-title">
@@ -82,6 +93,7 @@
           <p class="footer__title">Разделы сайта</p>
           <nav class="footer__links" aria-label="Разделы в подвале">
             <a href="catalog.html">Каталог</a>
+            <a href="delivery.html">Доставка и оплата</a>
             <a href="production.html">Производство</a>
             <a href="documents.html">Документы</a>
             <a href="contacts.html">Контакты</a>

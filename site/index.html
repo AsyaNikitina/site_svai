@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="assets/site.css">
   <script src="assets/site.js" defer></script>
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
   <div class="topbar">
     <div class="container topbar__inner">
@@ -24,9 +24,15 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Найти сваю по марке или размеру</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
+        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
       <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html" aria-current="page">Главная</a>
           <a href="catalog.html">Каталог</a>
+          <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
           <a href="contacts.html">Контакты</a>
@@ -36,25 +42,18 @@
   </header>
   <main id="main-content">
     <section class="hero" aria-labelledby="hero-title">
-      <img class="hero__image" src="assets/images/yard.jpg" alt="Иллюстрация площадки хранения железобетонных свай" width="1680" height="945" fetchpriority="high">
+      <img class="hero__image" src="assets/images/production.jpg" alt="Иллюстрация производственного цеха железобетонных свай" width="1440" height="810" fetchpriority="high">
       <div class="container hero__inner">
         <div class="hero__copy">
           <p class="eyebrow">ГарантСваи · Санкт-Петербург</p>
-          <h1 id="hero-title">Железобетонные сваи<br>для <span>прочного</span> фундамента</h1>
-          <p class="hero__description">Сваи для частного и промышленного строительства. Выберите марку, изучите характеристики и ознакомьтесь с ассортиментом.</p>
+          <h1 id="hero-title">Железобетонные сваи<br><span>от производителя</span></h1>
+          <p class="hero__description">Для частного и промышленного строительства в Санкт-Петербурге и Ленинградской области.</p>
           <div class="hero__actions"><a class="button button--primary" href="catalog.html">Смотреть каталог <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--light" href="production.html">О производстве <span class="arrow" aria-hidden="true">→</span></a></div>
         </div>
       </div>
       <span class="hero__caption">Иллюстрация производства</span>
     </section>
-    <section class="overview" aria-label="Ассортимент и регион">
-      <div class="container overview__grid">
-        <div class="overview__item"><strong class="overview__title">Сечения 300 и 350 мм</strong><p class="overview__text">Марки свай в демонстрационном каталоге</p></div>
-        <div class="overview__item"><strong class="overview__title">От 6 до 10 метров</strong><p class="overview__text">Длина изделий в примере ассортимента</p></div>
-        <div class="overview__item"><strong class="overview__title">Санкт-Петербург и область</strong><p class="overview__text">Регион работы компании</p></div>
-      </div>
-    </section>
-    <section class="section" aria-labelledby="catalog-title">
+    <section class="section catalogue-showcase" aria-labelledby="catalog-title">
       <div class="container">
         <div class="section-heading">
           <div><h2 id="catalog-title">Каталог свай</h2><p>Выберите подходящую марку по длине и сечению.</p></div>
@@ -129,16 +128,31 @@
         </div>
       </div>
     </section>
+    <section class="overview" aria-label="Ассортимент и регион">
+      <div class="container overview__grid">
+        <div class="overview__item"><strong class="overview__title">Сечения 300 и 350 мм</strong><p class="overview__text">Марки свай в демонстрационном каталоге</p></div>
+        <div class="overview__item"><strong class="overview__title">От 6 до 10 метров</strong><p class="overview__text">Длина изделий в примере ассортимента</p></div>
+        <div class="overview__item"><strong class="overview__title">Санкт-Петербург и область</strong><p class="overview__text">Регион работы компании</p></div>
+      </div>
+    </section>
     <section class="section section--white section--tight" aria-labelledby="production-title">
       <div class="container">
         <div class="split">
-          <div class="split__image"><img src="assets/images/production.jpg" alt="Иллюстрация цеха с формами для железобетонных свай" loading="lazy" width="1440" height="810"><span class="image-note">Иллюстрация</span></div>
+          <div class="split__image"><img src="assets/images/yard.jpg" alt="Иллюстрация площадки хранения готовых железобетонных свай" loading="lazy" width="1680" height="945"><span class="image-note">Иллюстрация</span></div>
           <div class="split__copy">
             <p class="eyebrow">О компании</p>
             <h2 id="production-title">От производства<br>до стройплощадки</h2>
             <p>«ГарантСваи» — производитель железобетонных свай в Санкт-Петербурге. Ознакомьтесь с основными сведениями о продукции и производстве.</p>
             <a class="link-arrow" href="production.html">О производстве <span class="arrow" aria-hidden="true">→</span></a>
           </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-labelledby="delivery-title">
+      <div class="container">
+        <div class="location-panel delivery-teaser">
+          <div><h2 id="delivery-title">Доставка и оплата</h2><p>Самовывоз или доставка по Санкт-Петербургу и Ленинградской области. Стоимость рассчитывается индивидуально.</p></div>
+          <a class="button button--primary" href="delivery.html">Условия получения <span class="arrow" aria-hidden="true">→</span></a>
         </div>
       </div>
     </section>
@@ -162,6 +176,7 @@
           <p class="footer__title">Разделы сайта</p>
           <nav class="footer__links" aria-label="Разделы в подвале">
             <a href="catalog.html">Каталог</a>
+            <a href="delivery.html">Доставка и оплата</a>
             <a href="production.html">Производство</a>
             <a href="documents.html">Документы</a>
             <a href="contacts.html">Контакты</a>

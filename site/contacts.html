@@ -24,9 +24,15 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Найти сваю по марке или размеру</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
+        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
       <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html">Каталог</a>
+          <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
           <a href="contacts.html" aria-current="page">Контакты</a>
@@ -63,6 +69,28 @@
         </aside>
       </div>
     </section>
+    <section class="section section--white section--tight" id="request" aria-labelledby="request-title">
+      <div class="container request-section">
+        <div><h2 id="request-title">Запросить расчёт</h2><p>Оставьте параметры партии, чтобы увидеть, как будет оформляться обращение к менеджеру.</p><p class="demo-note detail-more">Демонстрационная форма. Используйте только тестовые данные. Отправка и сохранение заявки будут подключены на следующем этапе.</p></div>
+        <form id="request-preview" class="request-form js-only">
+          <div class="request-fields">
+            <label>Марка сваи<select id="request-product" name="product"><option value="">Индивидуальный запрос</option>
+                    <option value="s60-30">С60.30</option>
+                    <option value="s80-30">С80.30</option>
+                    <option value="s100-30">С100.30</option>
+                    <option value="s90-35">С90.35</option>
+                  </select></label>
+            <label>Количество, шт.<input id="request-quantity" name="quantity" type="number" inputmode="numeric" min="1" step="1" value="1" required></label>
+            <label>Имя (пример)<input name="name" placeholder="Тестовое имя" autocomplete="off"></label>
+            <label>Телефон (пример)<input name="phone" type="tel" placeholder="Тестовый номер" autocomplete="off"></label>
+            <label class="request-wide">Способ получения<select name="delivery"><option>Самовывоз</option><option>Доставка за счёт покупателя</option><option>Доставка за счёт производителя</option></select></label>
+            <label class="request-wide">Комментарий<textarea name="comment" rows="3" placeholder="Размеры партии, регион, дополнительные условия"></textarea></label>
+          </div>
+          <button class="button button--primary" type="submit">Посмотреть заявку <span class="arrow" aria-hidden="true">→</span></button>
+          <p id="request-result" class="request-result" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
   </main>
   <footer class="footer">
     <div class="container">
@@ -75,6 +103,7 @@
           <p class="footer__title">Разделы сайта</p>
           <nav class="footer__links" aria-label="Разделы в подвале">
             <a href="catalog.html">Каталог</a>
+            <a href="delivery.html">Доставка и оплата</a>
             <a href="production.html">Производство</a>
             <a href="documents.html">Документы</a>
             <a href="contacts.html">Контакты</a>

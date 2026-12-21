@@ -28,3 +28,141 @@ if (menuButton && menu) {
   const desktopLayout = window.matchMedia("(min-width: 821px)");
   desktopLayout.addEventListener("change", () => setMenuOpen(false));
 }
+
+const catalogTools = document.querySelector("[data-catalog-tools]");
+
+function normalizeSearch(value) {
+  return value.toLocaleLowerCase("ru").replace(/\s/g, "").replace(/c/g, "с").replace(/[xх×]/g, "×");
+}
+
+if (catalogTools) {
+  const search = document.querySelector("#catalog-search");
+  const length = document.querySelector("#catalog-length");
+  const section = document.querySelector("#catalog-section");
+  const stock = document.querySelector("#catalog-stock");
+  const sort = document.querySelector("#catalog-sort");
+  const count = document.querySelector("#catalog-count");
+  const empty = document.querySelector("#catalog-empty");
+  const table = document.querySelector('[data-catalog-view="table"]');
+  const cards = document.querySelector('[data-catalog-view="cards"]');
+  const viewButtons = document.querySelectorAll("[data-view-choice]");
+  const rows = Array.from(table.querySelectorAll("[data-catalog-product]"));
+  const cardItems = Array.from(cards.querySelectorAll("[data-catalog-product]"));
+  const mobileCatalog = window.matchMedia("(max-width: 700px)");
+  let selectedView = mobileCatalog.matches ? "cards" : "table";
+
+  function matches(product) {
+    const data = product.dataset;
+    const description = normalizeSearch(`${data.mark} ${data.length} ${data.section}×${data.section} ${data.length}×${data.section}×${data.section} ${Number(data.length) / 1000} м`);
+    return description.includes(normalizeSearch(search.value)) &&
+      (!length.value || data.length === length.value) &&
+      (!section.value || data.section === section.value) &&
+      (!stock.value || (stock.value === "available" ? Number(data.stock) > 0 : Number(data.stock) === 0));
+  }
+
+  function ordered(items) {
+    if (sort.value === "price-asc") return [...items].sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
+    if (sort.value === "price-desc") return [...items].sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
+    if (sort.value === "length") return [...items].sort((a, b) => Number(a.dataset.length) - Number(b.dataset.length));
+    return items;
+  }
+
+  function renderCatalog() {
+    for (const item of ordered(rows)) {
+      item.hidden = !matches(item);
+      table.querySelector("tbody").append(item);
+    }
+    for (const item of ordered(cardItems)) {
+      item.hidden = !matches(item);
+      cards.append(item);
+    }
+
+    const visibleCount = rows.filter(item => !item.hidden).length;
+    count.textContent = `Найдено: ${visibleCount}`;
+    table.hidden = selectedView !== "table" || visibleCount === 0;
+    cards.hidden = selectedView !== "cards" || visibleCount === 0;
+    empty.hidden = visibleCount !== 0;
+    viewButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.viewChoice === selectedView)));
+  }
+
+  search.value = new URLSearchParams(location.search).get("q") || "";
+  search.addEventListener("input", renderCatalog);
+  [length, section, stock, sort].forEach(control => control.addEventListener("change", renderCatalog));
+  viewButtons.forEach(button => button.addEventListener("click", () => {
+    selectedView = button.dataset.viewChoice;
+    renderCatalog();
+  }));
+  document.querySelector("#catalog-reset").addEventListener("click", () => {
+    [search, length, section, stock].forEach(control => { control.value = ""; });
+    sort.value = "default";
+    renderCatalog();
+    search.focus();
+  });
+  renderCatalog();
+}
+
+const quantityPanel = document.querySelector("[data-quantity-panel]");
+const formatRubles = new Intl.NumberFormat("ru-RU");
+
+if (quantityPanel) {
+  const input = quantityPanel.querySelector("input");
+  const total = quantityPanel.querySelector("output");
+  const request = document.querySelector("[data-product-request]");
+  const unitPrice = Number(quantityPanel.dataset.unitPrice);
+  const requestUrl = new URL(request.href);
+
+  function updateQuantity() {
+    const quantity = input.valueAsNumber;
+    const valid = Number.isSafeInteger(quantity) && quantity > 0 && Number.isSafeInteger(quantity * unitPrice);
+    total.textContent = valid ? `${formatRubles.format(quantity * unitPrice)} ₽` : "Введите целое количество";
+    if (valid) {
+      requestUrl.searchParams.set("quantity", String(quantity));
+      request.href = requestUrl.href;
+      request.removeAttribute("aria-disabled");
+    } else {
+      request.removeAttribute("href");
+      request.setAttribute("aria-disabled", "true");
+    }
+    quantityPanel.querySelector('[data-quantity-step="-1"]').disabled = valid && quantity === 1;
+  }
+
+  quantityPanel.querySelectorAll("[data-quantity-step]").forEach(button => {
+    button.addEventListener("click", () => {
+      const current = Number.isSafeInteger(input.valueAsNumber) && input.valueAsNumber > 0 ? input.valueAsNumber : 1;
+      input.value = String(Math.max(1, current + Number(button.dataset.quantityStep)));
+      updateQuantity();
+    });
+  });
+  input.addEventListener("input", updateQuantity);
+  updateQuantity();
+}
+
+const requestPreview = document.querySelector("#request-preview");
+if (requestPreview) {
+  const product = document.querySelector("#request-product");
+  const quantity = document.querySelector("#request-quantity");
+  const result = document.querySelector("#request-result");
+  const params = new URLSearchParams(location.search);
+  const requestedProduct = params.get("product");
+  const requestedQuantity = Number(params.get("quantity"));
+
+  if (Array.from(product.options).some(option => option.value === requestedProduct)) product.value = requestedProduct;
+  if (Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0) quantity.value = String(requestedQuantity);
+
+  requestPreview.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!Number.isSafeInteger(quantity.valueAsNumber)) {
+      quantity.setCustomValidity("Введите целое количество свай.");
+    }
+    if (!requestPreview.reportValidity()) return;
+    const mark = product.value ? product.selectedOptions[0].textContent : "индивидуальная партия";
+    const delivery = requestPreview.elements.delivery.value;
+    result.textContent = `Предпросмотр заявки: ${mark}, ${quantity.valueAsNumber} шт. Способ получения — ${delivery.toLowerCase()}. Это демонстрация, заявка не отправлена.`;
+    result.hidden = false;
+    result.scrollIntoView({ block: "nearest" });
+  });
+  requestPreview.addEventListener("input", () => {
+    quantity.setCustomValidity("");
+    result.hidden = true;
+  });
+}
