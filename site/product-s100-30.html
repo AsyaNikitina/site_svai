@@ -8,9 +8,11 @@
   <meta name="theme-color" content="#25282b">
   <title>Свая С100.30 — ГарантСваи</title>
   <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/header-layout.css">
   <link rel="stylesheet" href="assets/section-layout.css">
   <script src="assets/catalog-prices.js" defer></script>
   <script src="assets/site.js" defer></script>
+  <script src="assets/callback.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Перейти к содержанию</a>
@@ -20,22 +22,26 @@
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
         <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
       </button>
-      <form class="header-search" action="catalog.html" method="get" role="search">
-        <label class="visually-hidden" for="site-search">Найти изделие по марке или размеру</label>
-        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
-        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
-      </form>
+      <div class="header-contacts" aria-label="Контактная информация">
+          <span><span aria-hidden="true">●</span> Санкт-Петербург и Ленинградская область</span>
+          <span><span aria-hidden="true">✉</span> info@garantsvai.example (пример)</span>
+          <span><span aria-hidden="true">☎</span> +7 (812) 000-00-00 (пример)</span>
+        </div>
+        <div class="header-messengers" aria-label="Мессенджеры">
+          <button type="button" disabled title="Контакт MAX уточняется" aria-label="MAX — контакт уточняется">MAX</button>
+          <button type="button" disabled title="Контакт Telegram уточняется" aria-label="Telegram — контакт уточняется">✈</button>
+        </div>
       <nav class="nav" id="main-menu" aria-label="Основное меню">
           <a href="index.html">Главная</a>
           <a href="catalog.html" aria-current="location">Каталог</a>
-          <a href="calculator.html">Калькулятор</a>
           <a href="services.html">Услуги</a>
           <a href="delivery.html">Доставка и оплата</a>
           <a href="production.html">Производство</a>
           <a href="documents.html">Документы</a>
+          <a href="calculator.html">Калькулятор свай</a>
           <a href="contacts.html">Контакты</a>
       </nav>
-      <div class="header__button"><a class="button button--primary" href="contacts.html">Связаться <span class="arrow" aria-hidden="true">→</span></a></div>
+      <div class="header__button"><button type="button" class="button button--primary" data-callback-preview>Заказать звонок <span class="arrow" aria-hidden="true">→</span></button></div>
     </div>
   </header>
   <main id="main-content">

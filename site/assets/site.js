@@ -35,6 +35,30 @@ function normalizeSearch(value) {
   return value.toLocaleLowerCase("ru").replace(/\s/g, "").replace(/c/g, "с").replace(/[xх×]/g, "×");
 }
 
+// Демонстрационный поиск: точное совпадение, часть слова и небольшие опечатки.
+function approximateCatalogSearch(query, description, data) {
+  const normalized = normalizeSearch(query);
+  if (!normalized || description.includes(normalized)) return true;
+  const tokenize = value => value.toLocaleLowerCase('ru').replace(/ё/g, 'е').split(/[^a-zа-я0-9]+/i).filter(Boolean).map(normalizeSearch);
+  const words = tokenize(query);
+  const candidates = tokenize(data.mark + ' ' + data.name + ' ' + (data.dimensions || ''));
+  function close(a,b) {
+    if (a.length < 3) return b === a;
+    if (b.includes(a) || a.includes(b) && b.length >= 4) return true;
+    if (a.length >= 5 && b.length >= 5 && a.slice(0,5) === b.slice(0,5)) return true;
+    if (Math.abs(a.length-b.length)>1) return false;
+    const d=Array.from({length:a.length+1},()=>Array(b.length+1).fill(0));
+    for(let i=0;i<=a.length;i++) d[i][0]=i;
+    for(let j=0;j<=b.length;j++) d[0][j]=j;
+    for(let i=1;i<=a.length;i++) for(let j=1;j<=b.length;j++) {
+      d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+      if(i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);
+    }
+    return d[a.length][b.length]<=1;
+  }
+  return words.length>0 && words.every(word=>candidates.some(candidate=>close(word,candidate)));
+}
+
 if (catalogTools) {
   const search = document.querySelector("#catalog-search");
   const length = document.querySelector("#catalog-length");
@@ -56,8 +80,9 @@ if (catalogTools) {
   function matches(product) {
     const data = product.dataset;
     const sizes = data.category === "piles" ? `${data.length} ${data.section}×${data.section} ${data.length}×${data.section}×${data.section} ${Number(data.length) / 1000} м` : data.dimensions;
+    const exactMark = rows.some(row => normalizeSearch(row.dataset.mark) === normalizeSearch(search.value));
     const description = normalizeSearch(`${data.mark} ${data.name} ${sizes}`);
-    return (category === "all" || data.category === category) && description.includes(normalizeSearch(search.value)) &&
+    return (category === "all" || data.category === category) && (exactMark ? normalizeSearch(data.mark) === normalizeSearch(search.value) : approximateCatalogSearch(search.value, description, data)) &&
       (!length.value || data.length === length.value) &&
       (!section.value || data.section === section.value) &&
       (!stock.value || (stock.value === "available" ? Number(data.stock) > 0 : Number(data.stock) === 0));

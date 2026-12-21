@@ -1,0 +1,97 @@
+
+/* Оформление шапки и главной. */
+.header__inner > .brand, .header-search, .header__button { display:none !important; }
+.header { background:var(--green); border:0; }
+.header__inner { display:flex; min-height:0; padding-top:0; }
+.header .nav, .home-page .nav { width:100%; margin:0; background:#3b6250; }
+.header .nav a { color:#fff; }
+.header .nav a[aria-current] { color:#f0c642; }
+@media(min-width:1021px) {
+ .home-page .header { position:absolute; top:0; background:transparent; }
+ .home-page .hero__inner { padding-top:150px; }
+}
+.hero::before { background:linear-gradient(115deg,rgba(25,34,30,.91),rgba(35,43,37,.64),rgba(18,26,22,.88)); background-size:180% 180%; animation:hero-gradient 16s ease-in-out infinite alternate; transition:filter .5s; }
+.hero:hover::before, .hero:focus-within::before { filter:brightness(1.15); }
+@keyframes hero-gradient { from { background-position:0% 20%; } to { background-position:100% 80%; } }
+@media(max-width:1020px) {
+ .header__inner { display:flex; flex-wrap:wrap; justify-content:flex-end; padding-top:10px; padding-bottom:10px; }
+ .header .nav { flex-basis:100%; }
+ .header .menu-toggle { background:#f7f6f3; color:#25282b; }
+ .hero::before { background:linear-gradient(115deg,rgba(25,34,30,.91),rgba(35,43,37,.70),rgba(18,26,22,.88)); background-size:180% 180%; }
+}
+@media(prefers-reduced-motion:reduce) { .hero::before { animation:none; transition:none; } }
+
+
+.header__inner > .brand, .header-search, .header__button { display:flex !important; }
+.header, .home-page .header { position:sticky !important; top:0 !important; z-index:10; background:#fff !important; box-shadow:0 3px 12px #17251b1a; }
+.header__inner { display:grid !important; grid-template-columns: minmax(150px, auto) minmax(190px,1fr) minmax(180px,1fr) auto auto; grid-template-areas:"logo info search mess call" "nav nav nav nav nav"; gap:10px 18px; min-height:0; padding-top:14px; padding-bottom:0; align-items:center; }
+.header__inner > .brand { grid-area:logo; color:var(--graphite); }
+.home-page .header .brand__name span { color:var(--green); }
+.header-contacts { grid-area:info; display:grid; font-size:12px; line-height:1.5; color:var(--graphite); }
+.header-contacts span span { color:var(--green); margin-right:3px; }
+.header-search { grid-area:search; }
+.header-messengers { grid-area:mess; display:flex; gap:6px; align-items:center; }
+.header-messengers button { width:39px; height:39px; border:0; border-radius:50%; background:var(--green); color:#fff; font-size:10px; font-weight:800; opacity:.8; cursor:default; }
+.header-messengers button:last-child { font-size:19px; }
+.header__button { grid-area:call; }
+.header__button .button { min-height:44px; padding:9px 13px; gap:7px; font-size:13px; white-space:nowrap; }
+.header .nav { grid-area:nav; margin:0; background:var(--green); }
+.menu-toggle { grid-area:toggle; }
+.home-page .hero__inner { padding-top:70px; }
+@media(max-width:1100px) {
+ .header__inner { grid-template-columns:auto minmax(150px,1fr) auto auto; grid-template-areas:"logo info mess call" "search search search search" "nav nav nav nav"; }
+}
+@media(max-width:1020px) {
+ .header__inner { grid-template-columns:1fr auto auto; grid-template-areas:"logo mess toggle" "info info call" "search search search" "nav nav nav"; padding-top:8px; gap:7px; }
+ .header .menu-toggle { display:flex; }
+ .header .nav { width:100%; }
+ .header__button { display:flex !important; }
+ .header-contacts { display:flex; flex-wrap:wrap; gap:2px 9px; font-size:11px; }
+ .header-contacts span:first-child { flex-basis:100%; }
+ .header-search input { padding:7px 10px; }
+ .header-search button { flex-basis:39px; }
+ .header__button .button { min-height:38px; padding:7px; }
+ .header__button .arrow { display:none; }
+}
+@media(max-width:400px) {
+ .header__inner > .brand { font-size:20px; }
+ .header .brand__mark { width:32px; height:32px; }
+ .header-messengers button { width:32px; height:32px; }
+}
+
+.callback-dialog { width:min(440px,calc(100% - 32px)); border:1px solid var(--line); padding:25px; color:var(--graphite); box-shadow:0 20px 60px #0003; }
+.callback-dialog::backdrop { background:#15251dcc; }
+.callback-dialog h2 { font-size:23px; margin-bottom:10px; }
+.callback-dialog p { font-size:14px; margin-bottom:14px; }
+.callback-dialog label { display:grid; gap:4px; font-size:14px; font-weight:700; margin-bottom:12px; }
+.callback-dialog input { padding:9px; border:1px solid #c9c8c3; min-width:0; }
+.callback-dialog .actions { margin-top:15px; }
+
+
+/* Шапка и меню на всю ширину; поиск перенесён на главную. */
+.header .header__inner {
+  width:100%; max-width:none; margin:0; padding:14px 0 0;
+  grid-template-columns:minmax(170px,auto) minmax(230px,1fr) auto auto;
+  grid-template-areas:"logo info mess call" "nav nav nav nav";
+  column-gap:clamp(14px,2vw,34px);
+}
+.header__inner > .brand { margin-left:clamp(18px,3vw,48px); }
+.header__button { margin-right:clamp(18px,3vw,48px); }
+.header .nav { width:100%; }
+.hero-search { display:flex; max-width:550px; width:min(100%,550px); margin:25px auto 0; background:#fff; border:1px solid #e1e1de; }
+.hero-search input { flex:1; width:100%; min-width:0; padding:13px 16px; border:0; color:var(--graphite); background:#fff; font-size:15px; }
+.hero-search button { flex:none; width:53px; display:grid; place-items:center; border:0; background:var(--orange); color:var(--graphite); }
+.hero__actions { margin-top:16px; }
+@media(max-width:1020px) {
+ .header .header__inner { padding:8px 0 0; grid-template-columns:1fr auto auto; grid-template-areas:"logo mess toggle" "info info call" "nav nav nav"; gap:7px; }
+ .header__inner > .brand { margin-left:18px; }
+ .header .menu-toggle { margin-right:18px; }
+ .header-contacts { margin-left:18px; }
+ .header__button { margin-right:18px; }
+}
+@media(max-width:420px) {
+ .header-contacts { font-size:10px; }
+ .hero-search { margin-top:20px; }
+}
+
+:target { scroll-margin-top: 210px; }

@@ -274,8 +274,21 @@ try {
     if (width === 1440 || width === 390) await screenshot(`${width}-request.png`);
     await click('.header .brand', "index.html");
     await evaluate(`(() => {
-      document.querySelector("#site-search").value = "C80.30";
-      document.querySelector(".header-search").requestSubmit();
+      document.querySelector("#hero-search-input").value = "C80.30";
+      document.querySelector(".hero-search").requestSubmit();
+    })()`);
+    await waitForPage("catalog.html?q=C80.30");
+    await openPage("index.html");
+    await evaluate(`(() => {
+      document.querySelector("#hero-search-input").value = "свия";
+      document.querySelector(".hero-search").requestSubmit();
+    })()`);
+    await waitForPage("catalog.html?q=%D1%81%D0%B2%D0%B8%D1%8F");
+    assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 4");
+    await openPage("index.html");
+    await evaluate(`(() => {
+      document.querySelector("#hero-search-input").value = "C80.30";
+      document.querySelector(".hero-search").requestSubmit();
     })()`);
     await waitForPage("catalog.html?q=C80.30");
     assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 1");
