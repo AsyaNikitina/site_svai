@@ -11,6 +11,8 @@ PAGES = {
     "index.html", "catalog.html", "production.html", "documents.html",
     "contacts.html", "delivery.html", "product-s60-30.html", "product-s80-30.html",
     "product-s100-30.html", "product-s90-35.html",
+    "calculator.html", "services.html", "product-fbs-24-4-6.html",
+    "product-2p30-18-30.html", "product-ks10-9.html", "product-lk-300.html",
 }
 PRODUCTS = {
     "product-s60-30.html": ("С60.30", "11 500", "6 000", "300 × 300"),
@@ -65,6 +67,8 @@ class SiteTests(unittest.TestCase):
                 self.assertIn("assets/site.css", page.assets)
                 self.assertIn("assets/site.js", page.assets)
                 self.assertIn('aria-controls="main-menu"', page.source)
+                self.assertIn("calculator.html", page.links)
+                self.assertIn("services.html", page.links)
 
     def test_internal_links_and_assets(self):
         for name, page in self.pages.items():
@@ -101,6 +105,23 @@ class SiteTests(unittest.TestCase):
             self.assertIn(element, catalog.ids)
         self.assertIn("request-preview", self.pages["contacts.html"].ids)
         self.assertIn("request-result", self.pages["contacts.html"].ids)
+
+    def test_catalogue_categories_and_additional_products(self):
+        for category, product in (
+            ("piles", "product-s60-30.html"), ("blocks", "product-fbs-24-4-6.html"),
+            ("slabs", "product-2p30-18-30.html"), ("rings", "product-ks10-9.html"),
+            ("trays", "product-lk-300.html"),
+        ):
+            with self.subTest(category=category):
+                link = f"catalog.html?category={category}"
+                self.assertIn(link, self.pages["index.html"].links)
+                self.assertIn(link, self.pages["catalog.html"].links)
+                self.assertIn(product, self.pages["catalog.html"].links)
+                self.assertTrue(any(urlsplit(url).path == "contacts.html" for url in self.pages[product].links))
+        self.assertIn("assets/pile-calculator.js", self.pages["calculator.html"].assets)
+        self.assertIn("calc-result", self.pages["calculator.html"].ids)
+        for service in ("delivery", "unloading", "installation", "dismantling", "other"):
+            self.assertIn(f"contacts.html?service={service}#request", self.pages["services.html"].links)
 
 
 if __name__ == "__main__":

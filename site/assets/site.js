@@ -25,7 +25,7 @@ if (menuButton && menu) {
     }
   });
 
-  const desktopLayout = window.matchMedia("(min-width: 821px)");
+  const desktopLayout = window.matchMedia("(min-width: 1021px)");
   desktopLayout.addEventListener("change", () => setMenuOpen(false));
 }
 
@@ -48,13 +48,17 @@ if (catalogTools) {
   const viewButtons = document.querySelectorAll("[data-view-choice]");
   const rows = Array.from(table.querySelectorAll("[data-catalog-product]"));
   const cardItems = Array.from(cards.querySelectorAll("[data-catalog-product]"));
+  const categoryLinks = Array.from(document.querySelectorAll("[data-category-choice]"));
+  const categoryQuery = new URLSearchParams(location.search).get("category");
+  const category = categoryLinks.some(link => link.dataset.categoryChoice === categoryQuery) ? categoryQuery : "all";
   const mobileCatalog = window.matchMedia("(max-width: 700px)");
   let selectedView = mobileCatalog.matches ? "cards" : "table";
 
   function matches(product) {
     const data = product.dataset;
-    const description = normalizeSearch(`${data.mark} ${data.length} ${data.section}×${data.section} ${data.length}×${data.section}×${data.section} ${Number(data.length) / 1000} м`);
-    return description.includes(normalizeSearch(search.value)) &&
+    const sizes = data.category === "piles" ? `${data.length} ${data.section}×${data.section} ${data.length}×${data.section}×${data.section} ${Number(data.length) / 1000} м` : data.dimensions;
+    const description = normalizeSearch(`${data.mark} ${data.name} ${sizes}`);
+    return (category === "all" || data.category === category) && description.includes(normalizeSearch(search.value)) &&
       (!length.value || data.length === length.value) &&
       (!section.value || data.section === section.value) &&
       (!stock.value || (stock.value === "available" ? Number(data.stock) > 0 : Number(data.stock) === 0));
@@ -63,7 +67,7 @@ if (catalogTools) {
   function ordered(items) {
     if (sort.value === "price-asc") return [...items].sort((a, b) => Number(a.dataset.price) - Number(b.dataset.price));
     if (sort.value === "price-desc") return [...items].sort((a, b) => Number(b.dataset.price) - Number(a.dataset.price));
-    if (sort.value === "length") return [...items].sort((a, b) => Number(a.dataset.length) - Number(b.dataset.length));
+    if (sort.value === "length") return [...items].sort((a, b) => Number(a.dataset.length || Number.MAX_SAFE_INTEGER) - Number(b.dataset.length || Number.MAX_SAFE_INTEGER));
     return items;
   }
 
@@ -86,6 +90,12 @@ if (catalogTools) {
   }
 
   search.value = new URLSearchParams(location.search).get("q") || "";
+  categoryLinks.forEach(link => {
+    if (link.dataset.categoryChoice === category) link.setAttribute("aria-current", "page");
+  });
+  document.querySelectorAll("[data-pile-filter]").forEach(filter => {
+    filter.hidden = !["all", "piles"].includes(category);
+  });
   search.addEventListener("input", renderCatalog);
   [length, section, stock, sort].forEach(control => control.addEventListener("change", renderCatalog));
   viewButtons.forEach(button => button.addEventListener("click", () => {
@@ -141,23 +151,32 @@ const requestPreview = document.querySelector("#request-preview");
 if (requestPreview) {
   const product = document.querySelector("#request-product");
   const quantity = document.querySelector("#request-quantity");
+  const service = document.querySelector("#request-service");
+  const comment = document.querySelector("#request-comment");
   const result = document.querySelector("#request-result");
   const params = new URLSearchParams(location.search);
   const requestedProduct = params.get("product");
   const requestedQuantity = Number(params.get("quantity"));
+  const requestedService = params.get("service");
+  const calculation = params.get("calculation");
 
   if (Array.from(product.options).some(option => option.value === requestedProduct)) product.value = requestedProduct;
   if (Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0) quantity.value = String(requestedQuantity);
+  if (service && Array.from(service.options).some(option => option.value === requestedService)) service.value = requestedService;
+  if (comment && calculation) comment.value = calculation;
 
   requestPreview.addEventListener("submit", event => {
     event.preventDefault();
     if (!Number.isSafeInteger(quantity.valueAsNumber)) {
-      quantity.setCustomValidity("Введите целое количество свай.");
+      quantity.setCustomValidity("Введите целое количество изделий.");
     }
     if (!requestPreview.reportValidity()) return;
     const mark = product.value ? product.selectedOptions[0].textContent : "индивидуальная партия";
     const delivery = requestPreview.elements.delivery.value;
-    result.textContent = `Предпросмотр заявки: ${mark}, ${quantity.valueAsNumber} шт. Способ получения — ${delivery.toLowerCase()}. Это демонстрация, заявка не отправлена.`;
+    const serviceText = service.value ? ` Услуга — ${service.selectedOptions[0].textContent.toLowerCase()}.` : "";
+    const estimatedQuantity = calculation && Number.isSafeInteger(requestedQuantity) && requestedQuantity > 0;
+    const orderText = product.value || !service.value || estimatedQuantity ? `${mark}, ${quantity.valueAsNumber} шт. Способ получения — ${delivery.toLowerCase()}.` : "Запрос на услугу.";
+    result.textContent = `Предпросмотр заявки: ${orderText}${serviceText} Это демонстрация, заявка не отправлена.`;
     result.hidden = false;
     result.scrollIntoView({ block: "nearest" });
   });

@@ -123,8 +123,8 @@ async function checkLayout(name, width) {
   assert(layout.scrollWidth <= width + 1, `${name}, ${width}: горизонтальное переполнение ${layout.scrollWidth}`);
   assert(layout.imagesLoaded, `${name}: не загрузилось изображение`);
   assert(layout.heading, `${name}: отсутствует заголовок`);
-  assert.equal(layout.menuButtonVisible, width <= 820, `${name}: кнопка меню`);
-  assert.equal(layout.menuVisible, width > 820, `${name}: исходное меню`);
+  assert.equal(layout.menuButtonVisible, width <= 1020, `${name}: кнопка меню`);
+  assert.equal(layout.menuVisible, width > 1020, `${name}: исходное меню`);
 }
 
 try {
@@ -134,9 +134,9 @@ try {
   const pages = readdirSync(site).filter(name => name.endsWith(".html")).sort();
   if (screenshotDir) mkdirSync(screenshotDir, { recursive: true });
 
-  for (const [width, height] of [[1440, 1000], [768, 1024], [390, 844], [320, 720]]) {
+  for (const [width, height] of [[1440, 1000], [1024, 768], [768, 1024], [390, 844], [320, 720]]) {
     await send("Emulation.setDeviceMetricsOverride", {
-      width, height, deviceScaleFactor: 1, mobile: width <= 820,
+      width, height, deviceScaleFactor: 1, mobile: width <= 1020,
     }, session);
     for (const name of pages) {
       await openPage(name);
@@ -145,7 +145,7 @@ try {
     }
 
     await openPage("index.html");
-    if (width <= 820) {
+    if (width <= 1020) {
       const opened = await evaluate(`(() => {
         const button = document.querySelector(".menu-toggle");
         button.click();
@@ -190,7 +190,7 @@ try {
       document.querySelector('[data-view-choice="table"]').click();
       return [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
     })()`);
-    assert.deepEqual(resetResult, ["С90.35", "С100.30", "С80.30", "С60.30"]);
+    assert.deepEqual(resetResult, ["С90.35", "С100.30", "2П30.18.30", "С80.30", "ЛК-300", "С60.30", "ФБС 24.4.6", "КС 10.9"]);
     await click('.catalog-table a.catalog-mark[href="product-s90-35.html"]', "product-s90-35.html");
     const quantity = await evaluate(`(() => {
       document.querySelector('[data-quantity-step="1"]').click();
@@ -216,7 +216,41 @@ try {
     })()`);
     await waitForPage("catalog.html?q=C80.30");
     assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 1");
-    console.log(`${width}×${height}: проверены ${pages.length} страниц, меню, поиск, фильтры, сортировка, количество и предпросмотр заявки.`);
+    await click('[data-category-choice="blocks"]', "catalog.html?category=blocks");
+    assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 1");
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark)'), ["ФБС 24.4.6"]);
+    await click('[data-catalog-view]:not([hidden]) a[href="product-fbs-24-4-6.html"]', "product-fbs-24-4-6.html");
+    await click('.header .brand', "index.html");
+    await click('.hero__actions a[href="calculator.html"]', "calculator.html");
+    assert.equal(await evaluate('document.querySelector("#calc-result").textContent'), "12");
+    const calculated = await evaluate(`(() => {
+      const soil = document.querySelector("#calc-soil");
+      soil.value = "clay";
+      soil.dispatchEvent(new Event("input", { bubbles: true }));
+      const clay = document.querySelector("#calc-result").textContent;
+      const length = document.querySelector("#calc-length");
+      length.value = "6";
+      length.dispatchEvent(new Event("input", { bubbles: true }));
+      const longer = document.querySelector("#calc-result").textContent;
+      document.querySelector("#calc-shape").value = "round";
+      document.querySelector("#calc-shape").dispatchEvent(new Event("input", { bubbles: true }));
+      const label = document.querySelector("#calc-size-label").textContent;
+      soil.value = "unknown";
+      soil.dispatchEvent(new Event("input", { bubbles: true }));
+      return { clay, longer, label, unknown: document.querySelector("#calc-result").textContent };
+    })()`);
+    assert.deepEqual(calculated, { clay: "15", longer: "8", label: "Диаметр сваи, мм", unknown: "—" });
+    await evaluate('document.querySelector("#pile-calculator").reset()');
+    assert.equal(await evaluate('document.querySelector("#calc-result").textContent'), "12");
+    const calculationLink = await evaluate('document.querySelector("#calc-request").href');
+    await click('#calc-request', calculationLink);
+    assert.equal(await evaluate('document.querySelector("#request-service").value'), "installation");
+    assert.equal(await evaluate('document.querySelector("#request-quantity").value'), "12");
+    assert((await evaluate('document.querySelector("#request-comment").value')).includes("Условное количество: 12 шт."));
+    await openPage("services.html");
+    await click('a[href="contacts.html?service=dismantling#request"]', "contacts.html?service=dismantling#request");
+    assert.equal(await evaluate('document.querySelector("#request-service").value'), "dismantling");
+    console.log(`${width}×${height}: проверены ${pages.length} страниц, меню, категории каталога, поиск, фильтры, расчёт количества свай и запрос услуг.`);
   }
 } finally {
   chrome.kill();

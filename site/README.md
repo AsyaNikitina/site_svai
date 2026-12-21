@@ -10,7 +10,9 @@
 
 ## Что представлено на согласование
 
-- Главная страница и каталог с четырьмя карточками свай С60.30, С80.30, С100.30 и С90.35, табличным прайсом, поиском, фильтрами и сортировкой.
+- Главная и каталог из пяти разделов ЖБИ (сваи, фундаментные блоки, дорожные плиты, кольца и колодцы, лотки), восемь карточек изделий, табличный прайс, поиск, фильтры и сортировка.
+- Калькулятор демонстрационного количества свай по площади, строению, грунту, длине и диаметру или стороне сечения. На странице видны условные параметры и формула.
+- Раздел услуг — доставка, разгрузка, установка и демонтаж свай, другие работы. Выбранная услуга передаётся в форму запроса.
 - Страницы о производстве, сертификатах и документах, контактах, доставке и оплате.
 - Выбор количества в карточке с пересчётом демонстрационной стоимости и переходом к локальному предпросмотру запроса.
 - Единый индустриальный стиль: графит `#25282b`, оранжевый `#f58a28`, бетонный `#e6e4e0`, зелёный `#3b6250`.
@@ -25,13 +27,16 @@
 |---|---|
 | `index.html` | Главная страница |
 | `catalog.html` | Каталог |
-| `product-*.html` | Четыре подробные карточки продукции |
+| `product-*.html` | Восемь подробных карточек продукции |
+| `calculator.html` | Демонстрационный калькулятор количества свай |
+| `services.html` | Перечень услуг и переход к запросу расчёта |
 | `production.html` | О производстве |
 | `documents.html` | Сертификаты и документы |
 | `contacts.html` | Контакты |
 | `assets/site.css` | Общая палитра, типографика, оформление и адаптивность |
 | `delivery.html` | Информационная страница о доставке и оплате |
 | `assets/site.js` | Мобильное меню, фильтры и сортировка, подсчёт стоимости выбранной позиции, предпросмотр запроса |
+| `assets/pile-calculator.js` | Условная модель количества свай и интерфейс калькулятора |
 | `assets/images/` | Фотографии-иллюстрации |
 
 ## Проверки
@@ -40,16 +45,18 @@
 
 ```sh
 python3 tests/test_site.py
+node --test tests/test_calculator.cjs
 node tests/browser.mjs
 ```
 
-Для второй команды требуются Node.js и Google Chrome. По умолчанию используется стандартный путь Chrome на macOS. При другом расположении можно задать переменную `CHROME_PATH`. Если нужна запись снимков экрана для проверки, задайте `SCREENSHOT_DIR` с путём к папке снимков. Автоматизация создаёт временный профиль браузера в системной временной папке.
+Для последних двух команд требуется Node.js, для браузерного теста — Google Chrome. По умолчанию используется стандартный путь Chrome на macOS. При другом расположении можно задать переменную `CHROME_PATH`. Если нужна запись снимков экрана для проверки, задайте `SCREENSHOT_DIR` с путём к папке снимков. Автоматизация создаёт временный профиль браузера в системной временной папке.
 
 Результаты обновлённой версии от 21 декабря 2026 года:
 
 - Структура страниц, ссылки на другие страницы и файлы, наличие изображений, содержимое карточек и единые элементы прошли автоматические проверки.
-- Все 10 страниц открыты в Chrome при размерах 1440 × 1000, 768 × 1024, 390 × 844 и 320 × 720. Проверены загрузка изображений, отсутствие горизонтального переполнения, открытие и закрытие мобильного меню и переходы от главной к каталогу, товару, контактам и обратно.
+- Все 16 страниц открыты в Chrome при размерах 1440 × 1000, 1024 × 768, 768 × 1024, 390 × 844 и 320 × 720. Проверены загрузка изображений, отсутствие горизонтального переполнения, открытие и закрытие мобильного меню и переходы от главной к каталогу, товару, контактам и обратно.
 - Проверены поиск из шапки и внутри каталога, фильтр и пустой результат, сброс, переключение на таблицу, сортировка, пересчёт количества и передача данных для локального предпросмотра заявки.
+- Проверены переходы к категориям ЖБИ и новым карточкам, расчёт количества свай и изменение входных параметров, сброс, отказ от числового результата для неизвестного грунта, перенос результата в демонстрационную форму и выбор услуг.
 - Визуально проверены страницы на компьютерном и мобильном разрешениях. Контраст основных сочетаний текста и фона, в том числе оранжевых кнопок и зелёных блоков, составляет более 4,5:1.
 - Проверки на физических устройствах iPhone и Android и в Safari предстоит выполнить перед окончательным утверждением.
 
@@ -62,9 +69,15 @@ node tests/browser.mjs
 
 Предпросмотр запроса работает локально и показывает выбранную марку, количество и получение. Данные формы не отправляются и не сохраняются.
 
+## Методика демонстрационного калькулятора
+
+По согласованию с владельцем используется условная модель, так как утверждённой методики пока нет. Пример на странице — 60 м², каркасный дом, песок, длина 3 м, сторона сечения 200 мм. Модель показывает 12 свай. Это результат условной формулы для демонстрации работы интерфейса. Для расчёта фундамента необходимы утверждённая методика, инженерно-геологические данные, фактические нагрузки и проверка проектировщиком. Исходные данные для реального проектирования обозначены в [СП 24.13330.2021 «Свайные фундаменты»](https://base.garant.ru/403696078/).
+
+Подробная формула и демонстрационные коэффициенты раскрываются на странице [калькулятора](calculator.html). Вид строения, типы грунта и ограничения ввода в модели условные. Техническое задание фиксирует необходимость согласования будущего рабочего алгоритма со специалистом.
+
 ## Демонстрационные изображения
 
-Фотографии созданы встроенным инструментом ImageGen как иллюстрации общего вида железобетонных свай, площадки и цеха. Они не являются фотографиями фактического производства компании. Файлы подготовлены для локального сайта в формате JPG.
+Фотографии созданы встроенным инструментом ImageGen как иллюстрации общего вида железобетонных изделий, площадки, цеха и установки свай. Они не являются фотографиями фактического производства компании. Файлы подготовлены для локального сайта в формате JPG.
 
 | Файл | Иллюстрация |
 |---|---|
@@ -72,6 +85,11 @@ node tests/browser.mjs
 | [production.jpg](assets/images/production.jpg) | Производственный цех для главного экрана и страницы о производстве |
 | [piles-300.jpg](assets/images/piles-300.jpg) | Сваи условного сечения 300 × 300 мм |
 | [piles-350.jpg](assets/images/piles-350.jpg) | Сваи условного сечения 350 × 350 мм |
+| [blocks.jpg](assets/images/blocks.jpg) | Фундаментные блоки |
+| [slabs.jpg](assets/images/slabs.jpg) | Дорожные плиты |
+| [rings.jpg](assets/images/rings.jpg) | Колодезные кольца |
+| [trays.jpg](assets/images/trays.jpg) | Лотки и плиты |
+| [installation.jpg](assets/images/installation.jpg) | Иллюстрация установки сваи на объекте |
 
 При получении фактических фотографий следует обновить изображения и их описания в карточках и на страницах.
 
@@ -93,5 +111,25 @@ Use case: product-mockup. Asset type: product photograph for web catalogue of pr
 **piles-350.jpg**
 
 Use case: product-mockup. Asset type: product photograph for web catalogue showing heavy precast concrete foundation piles. Landscape horizontal 4:3, photorealistic group of long solid straight square-section 350 by 350 mm reinforced concrete foundation piles on a concrete industrial yard, view from low diagonal close angle with broad heavy square cross sections prominent and rows running toward right rear, light concrete surface and practical steel lifting loops, dark graphite and neutral gray background, natural overcast daylight. No branding, markings, text or watermark. Distinct perspective from typical factory wide photo; solid square beams, no cylinders, no hollow pipes.
+
+**blocks.jpg**
+
+Use case: product-mockup. Asset type: website catalogue photograph, landscape 4:3. A small neat stack of solid rectangular precast concrete foundation blocks (Russian FBS type), with slightly recessed ends and discreet steel lifting loops, resting on a flat concrete surface in a tidy outdoor industrial storage yard. Close three-quarter product composition, realistic weathered light grey concrete surface, natural overcast daylight, crisp editorial industrial photography. No text, no logos, no watermark. Photorealistic generic illustrative product.
+
+**slabs.jpg**
+
+Use case: product-mockup. Asset type: landscape 4:3 web catalogue photograph. Neatly stacked broad rectangular reinforced concrete road slabs, solid flat large rectangular plates with realistic rough edges, lifting recesses, wood spacers between slabs in tidy precast concrete yard, close low diagonal angle, industrial natural daylight, graphite and gray tones, photorealistic editorial product photography, no branding, no text, no watermark.
+
+**rings.jpg**
+
+Use case: product-mockup. Asset type: landscape 4:3 web catalogue photograph. Several sturdy cylindrical reinforced concrete well rings standing upright on an industrial precast concrete yard, open circular tops and hollow interiors visible, realistic rough light gray concrete texture, one ring partly behind another, natural diffuse daylight, industrial product editorial photography, no brand, no text, no watermark.
+
+**trays.jpg**
+
+Use case: product-mockup. Asset type: landscape 4:3 web catalogue photograph. Several prefabricated solid reinforced concrete U-shaped drainage channels and matching flat cover slabs arranged on wood spacers in a clean factory yard, clearly visible U-shaped open cross sections, realistic pale concrete material and natural overcast light, neutral industrial grey palette, editorial product photography. No logo, no text, no watermark.
+
+**installation.jpg**
+
+Use case: photorealistic-natural. Asset type: wide 16:9 landscape website section photograph. Realistic construction site in northwestern Russia, compact crawler-mounted pile-driving rig installing a tall square-section solid precast reinforced concrete foundation pile, other gray piles stacked beside work area, workers wearing safety helmets and bright orange high-visibility clothing at safe distance, overcast sky, professional industrial documentary photograph, graphite and concrete-gray palette with restrained warm orange. No branding, text or watermark, no implausible geometry.
 
 </details>
