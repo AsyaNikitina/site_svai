@@ -1,0 +1,258 @@
+// Проверка локального сайта в Chrome через DevTools Protocol, без сторонних пакетов.
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { mkdtempSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import { setTimeout as delay } from "node:timers/promises";
+
+const site = fileURLToPath(new URL("../site/", import.meta.url));
+const chromePath = process.env.CHROME_PATH ||
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const profile = mkdtempSync(join(tmpdir(), "garantsvai-chrome-"));
+const screenshotDir = process.env.SCREENSHOT_DIR;
+const chrome = spawn(chromePath, [
+  "--headless", "--disable-gpu", "--no-first-run", "--no-default-browser-check",
+  "--disable-background-networking", "--remote-debugging-pipe",
+  `--user-data-dir=${profile}`, "about:blank",
+], { stdio: ["ignore", "ignore", "ignore", "pipe", "pipe"] });
+
+const pending = new Map();
+let nextId = 0;
+let buffer = "";
+
+function failPending(error) {
+  for (const request of pending.values()) request.reject(error);
+  pending.clear();
+}
+
+chrome.on("error", failPending);
+chrome.on("exit", (code) => failPending(new Error(`Chrome завершился: ${code}`)));
+chrome.stdio[4].setEncoding("utf8");
+chrome.stdio[4].on("data", (chunk) => {
+  buffer += chunk;
+  let end = buffer.indexOf("\0");
+  while (end !== -1) {
+    const message = JSON.parse(buffer.slice(0, end));
+    buffer = buffer.slice(end + 1);
+    const request = pending.get(message.id);
+    if (request) {
+      pending.delete(message.id);
+      if (message.error) request.reject(new Error(message.error.message));
+      else request.resolve(message.result);
+    }
+    end = buffer.indexOf("\0");
+  }
+});
+
+function send(method, params = {}, sessionId) {
+  const id = ++nextId;
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      reject(new Error(`Тайм-аут: ${method}`));
+    }, 15000);
+    const finish = (callback) => (value) => {
+      clearTimeout(timer);
+      callback(value);
+    };
+    pending.set(id, { resolve: finish(resolve), reject: finish(reject) });
+    chrome.stdio[3].write(JSON.stringify({ id, method, params, sessionId }) + "\0");
+  });
+}
+
+let session;
+
+async function evaluate(expression) {
+  const response = await send("Runtime.evaluate", {
+    expression, returnByValue: true, awaitPromise: true,
+  }, session);
+  if (response.exceptionDetails) throw new Error(response.exceptionDetails.text);
+  return response.result.value;
+}
+
+async function waitForPage(name) {
+  const url = new URL(name, pathToFileURL(site).href).href;
+  for (let attempt = 0; attempt < 60; attempt++) {
+    try {
+      if (await evaluate(`location.href === ${JSON.stringify(url)} && document.readyState === "complete"`)) return;
+    } catch {
+      // Контекст страницы может измениться во время перехода.
+    }
+    await delay(100);
+  }
+  throw new Error(`Страница не загрузилась: ${name}`);
+}
+
+async function openPage(name) {
+  const response = await send("Page.navigate", {
+    url: new URL(name, pathToFileURL(site).href).href,
+  }, session);
+  assert(!response.errorText, response.errorText);
+  await waitForPage(name);
+}
+
+async function click(selector, nextPage) {
+  await evaluate(`document.querySelector(${JSON.stringify(selector)}).click()`);
+  await waitForPage(nextPage);
+}
+
+async function screenshot(name) {
+  if (!screenshotDir) return;
+  const { data } = await send("Page.captureScreenshot", { format: "png" }, session);
+  writeFileSync(join(screenshotDir, name), Buffer.from(data, "base64"));
+}
+
+async function checkLayout(name, width) {
+  const layout = await evaluate(`(async () => {
+    const images = Array.from(document.images);
+    images.forEach(image => { image.loading = "eager"; });
+    const decoded = await Promise.all(images.map(image => image.decode().then(() => true, () => false)));
+    await document.fonts.ready;
+    return {
+      width: document.documentElement.clientWidth,
+      scrollWidth: document.documentElement.scrollWidth,
+      imagesLoaded: decoded.every(Boolean),
+      heading: document.querySelector("h1").innerText,
+      menuButtonVisible: getComputedStyle(document.querySelector(".menu-toggle")).display !== "none",
+      menuVisible: getComputedStyle(document.querySelector("#main-menu")).display !== "none",
+    };
+  })()`);
+  assert.equal(layout.width, width, `${name}: ширина`);
+  assert(layout.scrollWidth <= width + 1, `${name}, ${width}: горизонтальное переполнение ${layout.scrollWidth}`);
+  assert(layout.imagesLoaded, `${name}: не загрузилось изображение`);
+  assert(layout.heading, `${name}: отсутствует заголовок`);
+  assert.equal(layout.menuButtonVisible, width <= 1020, `${name}: кнопка меню`);
+  assert.equal(layout.menuVisible, width > 1020, `${name}: исходное меню`);
+}
+
+try {
+  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+  ({ sessionId: session } = await send("Target.attachToTarget", { targetId, flatten: true }));
+  await send("Page.enable", {}, session);
+  const pages = readdirSync(site).filter(name => name.endsWith(".html")).sort();
+  if (screenshotDir) mkdirSync(screenshotDir, { recursive: true });
+
+  for (const [width, height] of [[1440, 1000], [1024, 768], [768, 1024], [390, 844], [320, 720]]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width, height, deviceScaleFactor: 1, mobile: width <= 1020,
+    }, session);
+    for (const name of pages) {
+      await openPage(name);
+      await checkLayout(name, width);
+      if (width === 1440 || width === 390) await screenshot(`${width}-${name.replace(".html", ".png")}`);
+    }
+
+    await openPage("index.html");
+    if (width <= 1020) {
+      const opened = await evaluate(`(() => {
+        const button = document.querySelector(".menu-toggle");
+        button.click();
+        return button.getAttribute("aria-expanded") === "true" &&
+          getComputedStyle(document.querySelector("#main-menu")).display !== "none";
+      })()`);
+      assert(opened, "Мобильное меню не открылось");
+      if (width === 390) await screenshot("390-menu.png");
+      const closed = await evaluate(`(() => {
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" }));
+        return getComputedStyle(document.querySelector("#main-menu")).display === "none" &&
+          document.activeElement === document.querySelector(".menu-toggle");
+      })()`);
+      assert(closed, "Клавиша Escape не закрыла меню");
+      await evaluate('document.querySelector(".menu-toggle").click()');
+      await click('#main-menu a[href="catalog.html"]', "catalog.html");
+    } else {
+      await click('.hero__actions a[href="catalog.html"]', "catalog.html");
+    }
+    const filterResult = await evaluate(`(() => {
+      const search = document.querySelector("#catalog-search");
+      search.value = "С 90.35";
+      search.dispatchEvent(new Event("input"));
+      const count = document.querySelector("#catalog-count").textContent;
+      const visible = [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
+      return { count, visible };
+    })()`);
+    assert.equal(filterResult.count, "Найдено: 1");
+    assert.deepEqual(filterResult.visible, ["С90.35"]);
+    const emptyResult = await evaluate(`(() => {
+      const section = document.querySelector("#catalog-section");
+      section.value = "300";
+      section.dispatchEvent(new Event("change"));
+      return document.querySelector("#catalog-empty").hidden === false;
+    })()`);
+    assert(emptyResult, "Не показано пустое состояние");
+    const resetResult = await evaluate(`(() => {
+      document.querySelector("#catalog-reset").click();
+      const sort = document.querySelector("#catalog-sort");
+      sort.value = "price-desc";
+      sort.dispatchEvent(new Event("change"));
+      document.querySelector('[data-view-choice="table"]').click();
+      return [...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark);
+    })()`);
+    assert.deepEqual(resetResult, ["С90.35", "С100.30", "2П30.18.30", "С80.30", "ЛК-300", "С60.30", "ФБС 24.4.6", "КС 10.9"]);
+    await click('.catalog-table a.catalog-mark[href="product-s90-35.html"]', "product-s90-35.html");
+    const quantity = await evaluate(`(() => {
+      document.querySelector('[data-quantity-step="1"]').click();
+      return { value: document.querySelector("#product-quantity").value,
+        total: document.querySelector("#product-total").textContent.replace(/\\s/g, "") };
+    })()`);
+    assert.deepEqual(quantity, {value: "2", total: "47600₽"});
+    await click('[data-product-request]', "contacts.html?product=s90-35&quantity=2#request");
+    const requestData = await evaluate(`(() => {
+      document.querySelector("#request-preview").requestSubmit();
+      return { product: document.querySelector("#request-product").value,
+        quantity: document.querySelector("#request-quantity").value,
+        result: document.querySelector("#request-result").textContent };
+    })()`);
+    assert.equal(requestData.product, "s90-35");
+    assert.equal(requestData.quantity, "2");
+    assert(requestData.result.includes("С90.35, 2 шт."));
+    if (width === 1440 || width === 390) await screenshot(`${width}-request.png`);
+    await click('.header .brand', "index.html");
+    await evaluate(`(() => {
+      document.querySelector("#site-search").value = "C80.30";
+      document.querySelector(".header-search").requestSubmit();
+    })()`);
+    await waitForPage("catalog.html?q=C80.30");
+    assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 1");
+    await click('[data-category-choice="blocks"]', "catalog.html?category=blocks");
+    assert.equal(await evaluate('document.querySelector("#catalog-count").textContent'), "Найдено: 1");
+    assert.deepEqual(await evaluate('[...document.querySelectorAll(".catalog-table tbody tr")].filter(row => !row.hidden).map(row => row.dataset.mark)'), ["ФБС 24.4.6"]);
+    await click('[data-catalog-view]:not([hidden]) a[href="product-fbs-24-4-6.html"]', "product-fbs-24-4-6.html");
+    await click('.header .brand', "index.html");
+    await click('.hero__actions a[href="calculator.html"]', "calculator.html");
+    assert.equal(await evaluate('document.querySelector("#calc-result").textContent'), "12");
+    const calculated = await evaluate(`(() => {
+      const soil = document.querySelector("#calc-soil");
+      soil.value = "clay";
+      soil.dispatchEvent(new Event("input", { bubbles: true }));
+      const clay = document.querySelector("#calc-result").textContent;
+      const length = document.querySelector("#calc-length");
+      length.value = "6";
+      length.dispatchEvent(new Event("input", { bubbles: true }));
+      const longer = document.querySelector("#calc-result").textContent;
+      document.querySelector("#calc-shape").value = "round";
+      document.querySelector("#calc-shape").dispatchEvent(new Event("input", { bubbles: true }));
+      const label = document.querySelector("#calc-size-label").textContent;
+      soil.value = "unknown";
+      soil.dispatchEvent(new Event("input", { bubbles: true }));
+      return { clay, longer, label, unknown: document.querySelector("#calc-result").textContent };
+    })()`);
+    assert.deepEqual(calculated, { clay: "15", longer: "8", label: "Диаметр сваи, мм", unknown: "—" });
+    await evaluate('document.querySelector("#pile-calculator").reset()');
+    assert.equal(await evaluate('document.querySelector("#calc-result").textContent'), "12");
+    const calculationLink = await evaluate('document.querySelector("#calc-request").href');
+    await click('#calc-request', calculationLink);
+    assert.equal(await evaluate('document.querySelector("#request-service").value'), "installation");
+    assert.equal(await evaluate('document.querySelector("#request-quantity").value'), "12");
+    assert((await evaluate('document.querySelector("#request-comment").value')).includes("Условное количество: 12 шт."));
+    await openPage("services.html");
+    await click('a[href="contacts.html?service=dismantling#request"]', "contacts.html?service=dismantling#request");
+    assert.equal(await evaluate('document.querySelector("#request-service").value'), "dismantling");
+    console.log(`${width}×${height}: проверены ${pages.length} страниц, меню, категории каталога, поиск, фильтры, расчёт количества свай и запрос услуг.`);
+  }
+} finally {
+  chrome.kill();
+  console.log("Временный профиль Chrome:", profile);
+}

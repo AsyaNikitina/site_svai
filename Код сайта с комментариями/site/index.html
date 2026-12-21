@@ -1,0 +1,220 @@
+<!doctype html>
+<!-- Главная страница с разделами каталога и услугами. Это копия сайта с пояснениями к коду. -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ГарантСваи — производитель железобетонных свай в Санкт-Петербурге. Демонстрационный сайт.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#25282b">
+  <title>Железобетонные сваи — ГарантСваи</title>
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main-content">Перейти к содержанию</a>
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <span class="topbar__location">Санкт-Петербург и Ленинградская область</span>
+      <span class="topbar__demo">Демонстрационная версия</span>
+    </div>
+  </div>
+  <!-- Общая шапка, поиск и мобильное меню. Такие элементы повторяются на каждой странице. -->
+  <header class="header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html" aria-label="ГарантСваи — главная"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Гарант<span>Сваи</span></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-menu">
+        <span class="menu-toggle__label">Меню</span><span class="menu-toggle__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+      </button>
+      <form class="header-search" action="catalog.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Найти изделие по марке или размеру</label>
+        <input id="site-search" name="q" type="search" placeholder="Поиск по марке или размеру" required>
+        <button type="submit" aria-label="Найти в каталоге"><span class="search-icon" aria-hidden="true"></span></button>
+      </form>
+      <!-- Ссылки главного меню. Относительные адреса открывают файлы из папки site. -->
+      <nav class="nav" id="main-menu" aria-label="Основное меню">
+          <a href="index.html" aria-current="page">Главная</a>
+          <a href="catalog.html">Каталог</a>
+          <a href="calculator.html">Калькулятор</a>
+          <a href="services.html">Услуги</a>
+          <a href="delivery.html">Доставка и оплата</a>
+          <a href="production.html">Производство</a>
+          <a href="documents.html">Документы</a>
+          <a href="contacts.html">Контакты</a>
+      </nav>
+      <div class="header__button"><a class="button button--primary" href="contacts.html">Связаться <span class="arrow" aria-hidden="true">→</span></a></div>
+    </div>
+  </header>
+  <!-- Основное содержимое этой страницы. -->
+  <main id="main-content">
+    <!-- Первый экран: заголовок, фон и основные переходы. -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__image" src="assets/images/production.jpg" alt="Иллюстрация производственного цеха железобетонных свай" width="1440" height="810" fetchpriority="high">
+      <div class="container hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">ГарантСваи · Санкт-Петербург</p>
+          <h1 id="hero-title">Сваи и другие ЖБИ<br><span>с доставкой и монтажом</span></h1>
+          <p class="hero__description">ЖБИ и услуги для частного и промышленного строительства в Санкт-Петербурге и Ленинградской области.</p>
+          <div class="hero__actions"><a class="button button--primary" href="catalog.html">Смотреть каталог <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--light" href="calculator.html">Рассчитать количество свай <span class="arrow" aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+      <span class="hero__caption">Иллюстрация производства</span>
+    </section>
+    <section class="section catalogue-showcase" aria-labelledby="catalog-title">
+      <div class="container">
+        <div class="section-heading">
+          <div><h2 id="catalog-title">Каталог продукции</h2><p>Выберите раздел, чтобы посмотреть изделия, характеристики и цены.</p></div>
+          <a class="link-arrow" href="catalog.html">Весь каталог <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+        <p class="demo-note">Демонстрационные разделы, марки, цены и наличие.</p>
+        <!-- Ссылки на товарные разделы; параметр category выбирает категорию каталога. -->
+        <div class="category-grid">
+        <a class="category-card" href="catalog.html?category=piles"><img src="assets/images/piles-300.jpg" alt="Иллюстрация: железобетонные сваи" width="1200" height="900" loading="lazy"><span>Железобетонные сваи <span class="arrow" aria-hidden="true">→</span></span></a>
+        <a class="category-card" href="catalog.html?category=blocks"><img src="assets/images/blocks.jpg" alt="Иллюстрация: фундаментные блоки" width="1200" height="900" loading="lazy"><span>Фундаментные блоки <span class="arrow" aria-hidden="true">→</span></span></a>
+        <a class="category-card" href="catalog.html?category=slabs"><img src="assets/images/slabs.jpg" alt="Иллюстрация: дорожные плиты" width="1200" height="900" loading="lazy"><span>Дорожные плиты <span class="arrow" aria-hidden="true">→</span></span></a>
+        <a class="category-card" href="catalog.html?category=rings"><img src="assets/images/rings.jpg" alt="Иллюстрация: кольца и колодцы" width="1200" height="900" loading="lazy"><span>Кольца и колодцы <span class="arrow" aria-hidden="true">→</span></span></a>
+        <a class="category-card" href="catalog.html?category=trays"><img src="assets/images/trays.jpg" alt="Иллюстрация: лотки и водоотведение" width="1200" height="900" loading="lazy"><span>Лотки и водоотведение <span class="arrow" aria-hidden="true">→</span></span></a>
+        </div>
+        <div class="section-heading popular-heading"><div><h2>Сваи из каталога</h2><p>Примеры марок железобетонных свай.</p></div><a class="link-arrow" href="catalog.html?category=piles">Все сваи <span class="arrow" aria-hidden="true">→</span></a></div>
+        <!-- Демонстрационные товары на главной. Данные повторяются в каталоге и карточках. -->
+        <div class="product-grid">
+          <article class="product-card">
+            <a class="product-card__visual" href="product-s60-30.html" aria-label="Посмотреть сваю С60.30">
+              <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s60-30.html">С60.30</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>6 м</dd></div>
+                <div><dt>Сечение</dt><dd>300 × 300 мм</dd></div>
+              </dl>
+              <p class="stock">В наличии, 80 шт.</p>
+              <p class="product-card__price">11 500 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s60-30.html" aria-label="Подробнее о свае С60.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card">
+            <a class="product-card__visual" href="product-s80-30.html" aria-label="Посмотреть сваю С80.30">
+              <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s80-30.html">С80.30</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>8 м</dd></div>
+                <div><dt>Сечение</dt><dd>300 × 300 мм</dd></div>
+              </dl>
+              <p class="stock">В наличии, 40 шт.</p>
+              <p class="product-card__price">15 200 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s80-30.html" aria-label="Подробнее о свае С80.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card">
+            <a class="product-card__visual" href="product-s100-30.html" aria-label="Посмотреть сваю С100.30">
+              <img src="assets/images/piles-300.jpg" alt="Пример железобетонных свай сечением 300 × 300 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s100-30.html">С100.30</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>10 м</dd></div>
+                <div><dt>Сечение</dt><dd>300 × 300 мм</dd></div>
+              </dl>
+              <p class="stock stock--order">Под заказ</p>
+              <p class="product-card__price">19 000 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s100-30.html" aria-label="Подробнее о свае С100.30">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+          <article class="product-card">
+            <a class="product-card__visual" href="product-s90-35.html" aria-label="Посмотреть сваю С90.35">
+              <img src="assets/images/piles-350.jpg" alt="Пример железобетонных свай сечением 350 × 350 мм" loading="lazy" width="1200" height="900">
+            </a>
+            <div class="product-card__body">
+              <h3 class="product-card__title"><a href="product-s90-35.html">С90.35</a></h3>
+              <p class="product-card__type">Забивная железобетонная свая</p>
+              <dl class="product-card__specs">
+                <div><dt>Длина</dt><dd>9 м</dd></div>
+                <div><dt>Сечение</dt><dd>350 × 350 мм</dd></div>
+              </dl>
+              <p class="stock">В наличии, 25 шт.</p>
+              <p class="product-card__price">23 800 ₽ <small>/ шт.</small></p>
+              <a class="link-arrow product-card__link" href="product-s90-35.html" aria-label="Подробнее о свае С90.35">Подробнее <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="overview" aria-label="Ассортимент и регион">
+      <div class="container overview__grid">
+        <div class="overview__item"><strong class="overview__title">Сечения 300 и 350 мм</strong><p class="overview__text">Марки свай в демонстрационном каталоге</p></div>
+        <div class="overview__item"><strong class="overview__title">От 6 до 10 метров</strong><p class="overview__text">Длина изделий в примере ассортимента</p></div>
+        <div class="overview__item"><strong class="overview__title">Санкт-Петербург и область</strong><p class="overview__text">Регион работы компании</p></div>
+      </div>
+    </section>
+    <section class="section section--white section--tight" aria-labelledby="production-title">
+      <div class="container">
+        <div class="split">
+          <div class="split__image"><img src="assets/images/yard.jpg" alt="Иллюстрация площадки хранения готовых железобетонных свай" loading="lazy" width="1680" height="945"><span class="image-note">Иллюстрация</span></div>
+          <div class="split__copy">
+            <p class="eyebrow">О компании</p>
+            <h2 id="production-title">От производства<br>до стройплощадки</h2>
+            <p>«ГарантСваи» — производитель железобетонных свай в Санкт-Петербурге. Ознакомьтесь с основными сведениями о продукции и производстве.</p>
+            <a class="link-arrow" href="production.html">О производстве <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-labelledby="services-home-title">
+      <div class="container"><div class="section-heading"><div><h2 id="services-home-title">Услуги</h2><p>Доставка и разгрузка ЖБИ, установка и демонтаж свай.</p></div><a class="link-arrow" href="services.html">Все услуги <span class="arrow" aria-hidden="true">→</span></a></div>
+        <div class="split service-home"><div class="split__image"><img src="assets/images/installation.jpg" alt="Иллюстрация монтажа железобетонной сваи" width="1440" height="810" loading="lazy"><span class="image-note">Иллюстрация</span></div><div class="split__copy"><h2>От поставки до установки свай</h2><p>Подберите продукцию и необходимые работы. Условия и стоимость услуг согласовываются для конкретного объекта.</p><div class="actions"><a class="button button--primary" href="services.html">Посмотреть услуги <span class="arrow" aria-hidden="true">→</span></a> <a class="button button--light" href="calculator.html">Калькулятор <span class="arrow" aria-hidden="true">→</span></a></div></div></div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-labelledby="delivery-title">
+      <div class="container">
+        <div class="location-panel delivery-teaser">
+          <div><h2 id="delivery-title">Доставка и оплата</h2><p>Самовывоз или доставка по Санкт-Петербургу и Ленинградской области. Стоимость рассчитывается индивидуально.</p></div>
+          <a class="button button--primary" href="delivery.html">Условия получения <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="section section--tight" aria-labelledby="quality-title">
+      <div class="container">
+        <div class="info-band">
+          <div><h2 id="quality-title">Документы о качестве</h2><p>В разделе предусмотрено место для документов на продукцию. Перечень будет уточнён после получения материалов компании.</p></div>
+          <a class="button button--outline" href="documents.html">Посмотреть раздел <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Подвал с информацией о компании и ссылками на разделы. -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a class="brand" href="index.html" aria-label="ГарантСваи — главная"><span class="brand__mark" aria-hidden="true"></span><span class="brand__name">Гарант<span>Сваи</span></span></a>
+          <p class="footer__description">Железобетонные сваи, другие ЖБИ и услуги. Санкт-Петербург и Ленинградская область.</p>
+        </div>
+        <div>
+          <p class="footer__title">Разделы сайта</p>
+          <nav class="footer__links" aria-label="Разделы в подвале">
+            <a href="catalog.html">Каталог</a>
+            <a href="calculator.html">Калькулятор</a>
+            <a href="services.html">Услуги</a>
+            <a href="delivery.html">Доставка и оплата</a>
+            <a href="production.html">Производство</a>
+            <a href="documents.html">Документы</a>
+            <a href="contacts.html">Контакты</a>
+          </nav>
+        </div>
+        <div>
+          <p class="footer__title">ГарантСваи</p>
+          <p class="footer__description">Санкт-Петербург<br>Контакты отдела продаж уточняются.</p>
+          <a class="link-arrow" href="contacts.html">Контакты <span class="arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <div class="footer__bottom"><span>© ГарантСваи, 2026</span><span>Демонстрационные материалы для согласования</span></div>
+    </div>
+  </footer>
+</body>
+</html>
